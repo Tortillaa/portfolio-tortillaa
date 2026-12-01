@@ -1,0 +1,19 @@
+---
+import { other, ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  /** La misma página en el otro idioma. */
+  alt: string;
+}
+
+const { lang, alt } = Astro.props;
+const target = other(lang);
+---
+
+<a class="lang-toggle" href={alt} hreflang={target} lang={target} aria-label={ui[lang].toggleLabel} title={ui[lang].toggleLabel}>
+  <span class="pill" aria-hidden="true">
+    <span class:list={['opt', { 'is-on': lang === 'es' }]}>ES</span>
+    <span class:list={['opt', { 'is-on': lang === 'en' }]}>EN</span>
+  </span>
+</a>

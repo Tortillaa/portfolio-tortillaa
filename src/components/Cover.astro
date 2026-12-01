@@ -1,0 +1,58 @@
+---
+import type { Glyph } from '../data/projects';
+
+interface Props {
+  glyph: Glyph;
+  /** Portada grande de la ficha de proyecto. */
+  large?: boolean;
+}
+
+const { glyph, large = false } = Astro.props;
+---
+
+{
+  glyph === 'kanban' && (
+    <div class:list={['glyph', 'kanban', { lg: large }]} aria-hidden="true">
+      <div class="cols">
+        <div class="col">
+          <div class="card" />
+          <div class="card" />
+          <div class="card" />
+        </div>
+        <div class="col">
+          <div class="card" />
+          <div class="card" />
+        </div>
+        <div class="col">
+          <div class="card" />
+        </div>
+        <div class="col">
+          <div class="slot" />
+        </div>
+      </div>
+      <div class="mover" />
+    </div>
+  )
+}
+{
+  glyph === 'grid' && (
+    <div class:list={['glyph', 'cells', { lg: large }]} aria-hidden="true">
+      <div class="board">
+        {Array.from({ length: 9 }, () => (
+          <div class="cell" />
+        ))}
+      </div>
+      <div class="mover" />
+    </div>
+  )
+}
+{
+  glyph === 'lines' && (
+    <div class:list={['glyph', 'bars', { lg: large }]} aria-hidden="true">
+      <div class="bar" />
+      <div class="bar" />
+      <div class="bar" />
+      <div class="bar" />
+    </div>
+  )
+}

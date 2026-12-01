@@ -1,0 +1,41 @@
+---
+import Cover from './Cover.astro';
+import type { Project } from '../lib/projects';
+import { tagLabels } from '../data/chapters';
+import { projectUrl, ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  /** Posición en la rejilla, para escalonar la entrada. */
+  index?: number;
+  /** Versión reducida, sin stack ni capítulo (miniaturas de la trayectoria). */
+  mini?: boolean;
+}
+
+const { project, lang, index = 0, mini = false } = Astro.props;
+const chapter = project.tags.map((tag) => tagLabels[tag][lang]).join(' · ');
+---
+
+<a
+  class="tile rise"
+  href={projectUrl(lang, project.slug)}
+  data-tags={project.tags.join(' ')}
+  style={`animation-delay: ${(0.3 + index * 0.09).toFixed(2)}s`}
+>
+  <div class="cover" style={mini ? undefined : `view-transition-name: cover-${project.slug}`}>
+    <Cover glyph={project.glyph} />
+  </div>
+  <div class="tile-meta">
+    <span class="tile-name">{project.repo}</span>
+    {!mini && chapter && <span class="tile-chapter">{chapter}</span>}
+  </div>
+  {
+    !mini && (
+      <div class="tile-sub">
+        <span class="tile-stack">{project.stack}</span>
+        <span class="more">{ui[lang].home.view}</span>
+      </div>
+    )
+  }
+</a>

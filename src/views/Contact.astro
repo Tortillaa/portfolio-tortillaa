@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
+import { spokenLanguages } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+const links = [profile.links.linkedin, profile.links.github];
+---
+
+<Base lang={lang} page="contact" title={t.title} alt={pageUrl(other(lang), 'contact')}>
+  <div class="contact">
+    <div class="contact-head">
+      <span class="mono-label rise">{t.eyebrow}</span>
+      <h1>
+        <span class="line"><span style="animation-delay: 0.1s">{t.heading}</span></span>
+      </h1>
+      <p class="rise" style="animation-delay: 0.25s">{t.intro}</p>
+    </div>
+
+    <div class="contact-grid">
+      <ul class="contact-links rise" style="animation-delay: 0.3s">
+        {
+          links.map((l) => (
+            <li>
+              <a class="row" href={l.url}>
+                <span class="row-name">{l.label}</span>
+                <span class="row-handle">{l.handle}</span>
+                <span class="arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <aside class="contact-aside rise" style="animation-delay: 0.4s">
+        <div class="open-to">
+          <span class="present"><span class="dot dot-sm blink" aria-hidden="true"></span>{t.openTo}</span>
+          <p>{tr(profile.openTo, lang)}</p>
+        </div>
+        <dl class="kv">
+          <div class="kv-row">
+            <dt class="mono-label">{t.location}</dt>
+            <dd>{profile.city}</dd>
+          </div>
+          <div class="kv-row">
+            <dt class="mono-label">{t.languages}</dt>
+            <dd>{spokenLanguages.map((l) => l.name[lang]).join(' · ')}</dd>
+          </div>
+          <div class="kv-row">
+            <dt class="mono-label">{t.now}</dt>
+            <dd>{profile.now.main}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</Base>

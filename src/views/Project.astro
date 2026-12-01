@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { getProjects, type Project } from '../lib/projects';
+import { chapters, tagLabels } from '../data/chapters';
+import { other, pageUrl, projectUrl, ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = ui[lang].project;
+const projects = await getProjects();
+const index = projects.findIndex((p) => p.slug === project.slug);
+const next = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
+const chapter = chapters.find((c) => c.num === project.chapter);
+const area = project.tags.map((tag) => tagLabels[tag][lang]).join(' · ');
+const updated = project.pushedAt
+  ? new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { month: 'short', year: 'numeric' }).format(new Date(project.pushedAt))
+  : undefined;
+---
+
+<Base
+  lang={lang}
+  page="projects"
+  title={`${project.repo} · Aitor Pérez`}
+  description={project.description[lang]}
+  alt={projectUrl(other(lang), project.slug)}
+>
+  <div class="project">
+    <div class="project-media rise">
+      <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
+        <Cover glyph={project.glyph} large />
+      </div>
+    </div>
+
+    <div class="project-info rise" style="animation-delay: 0.15s">
+      <div class="project-head">
+        <span class="eyebrow">{t.eyebrow} {String(index + 1).padStart(2, '0')}{area && ` · ${area}`}</span>
+        <h1>{project.repo}</h1>
+        <p>{project.description[lang]}</p>
+      </div>
+
+      <dl class="facts">
+        {
+          project.facts.map((f) => (
+            <>
+              <dt class="mono-label">{f.label[lang]}</dt>
+              <dd>{f.value}</dd>
+            </>
+          ))
+        }
+        {
+          updated && (
+            <>
+              <dt class="mono-label">{t.updated}</dt>
+              <dd>{updated}</dd>
+            </>
+          )
+        }
+        {
+          chapter && (
+            <>
+              <dt class="mono-label">{t.chapter}</dt>
+              <dd>
+                <a href={pageUrl(lang, 'journey')}>
+                  {chapter.num} · {chapter.title[lang]} →
+                </a>
+              </dd>
+            </>
+          )
+        }
+      </dl>
+
+      <a class="btn btn-solid" href={project.url}>{t.repo}</a>
+
+      {
+        project.why && (
+          <div class="why">
+            <span class="mono-label">{t.why}</span>
+            <p>{project.why[lang]}</p>
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <nav class="pager" aria-label={t.back}>
+    <a href={pageUrl(lang, 'projects')}>← {t.back}</a>
+    {next && <a href={projectUrl(lang, next.slug)}>{t.next}: {next.repo} →</a>}
+  </nav>
+</Base>
