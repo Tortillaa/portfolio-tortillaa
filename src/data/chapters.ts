@@ -51,6 +51,22 @@ export const stages: Stage[] = [
     },
   },
   {
+    id: 'auxiliar-tecnico',
+    track: 'work',
+    period: { es: 'Primer empleo', en: 'First job' },
+    title: { es: 'Auxiliar técnico', en: 'Technical assistant' },
+    place: { es: 'MediaMarkt', en: 'MediaMarkt' },
+    text: {
+      es: 'Mi primera experiencia de cara al cliente, resolviendo problemas técnicos reales.',
+      en: 'My first customer-facing role, solving real technical problems.',
+    },
+    bullets: [
+      { es: 'Gestión y resolución de incidencias técnicas', en: 'Handling and resolving technical incidents' },
+      { es: 'Gestión de facturas y documentación', en: 'Managing invoices and paperwork' },
+      { es: 'Trabajo en equipo con tienda y servicio técnico', en: 'Teamwork between the store and the repair service' },
+    ],
+  },
+  {
     id: 'desarrollo',
     track: 'studies',
     period: { es: 'Grado superior', en: 'Higher vocational degree' },
@@ -121,7 +137,7 @@ export const stages: Stage[] = [
  */
 export const timeline: [studies: string | null, work: string | null][] = [
   ['origen', null],
-  ['sistemas', null],
+  ['sistemas', 'auxiliar-tecnico'],
   ['desarrollo', null],
   [null, 'practicas'],
   ['master', 'data-engineer'],
