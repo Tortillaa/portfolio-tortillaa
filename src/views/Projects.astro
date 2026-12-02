@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import { getProjects } from '../lib/projects';
-import { chapters, tagChapter, tagLabels, type Tag } from '../data/chapters';
+import { profile } from '../data/profile';
 import { other, pageUrl, ui, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -12,106 +12,23 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang].projects;
 const projects = await getProjects();
-const pad = (n: number) => String(n).padStart(2, '0');
-const tags: Tag[] = ['desarrollo', 'datos', 'ia'];
-const filters = [
-  { id: 'all', label: t.all, count: projects.length },
-  ...tags.map((tag) => ({ id: tag, label: tagLabels[tag][lang], count: projects.filter((p) => p.tags.includes(tag)).length })),
-];
-// Huecos "en camino" para completar la última fila mientras haya pocos repos.
-const soon = Math.max(0, 4 - projects.length) || 1;
-// Capítulos sin ningún repo: al filtrarlos se ve la casilla "Próximamente", que enlaza al capítulo.
-const empty = tags
-  .filter((tag) => !projects.some((p) => p.tags.includes(tag)))
-  .map((tag) => {
-    const chapter = chapters.find((c) => c.num === tagChapter[tag])!;
-    return {
-      tag,
-      label: `${chapter.num} · ${chapter.title[lang]}`,
-      name: t.firstRepo[tag],
-      url: `${pageUrl(lang, 'journey')}#capitulo-${chapter.num}`,
-    };
-  });
 ---
 
 <Base lang={lang} page="projects" title={t.title} alt={pageUrl(other(lang), 'projects')}>
-  <section class="page-intro">
-    <div class="lead">
-      <span class="mono-label rise">{t.eyebrow}</span>
-      <h1 class="lead-text">
-        <span class="line"><span style="animation-delay: 0.1s">{t.lines[0]}</span></span>
-        <span class="line"><span class="dim" style="animation-delay: 0.2s">{t.lines[1]}</span></span>
-      </h1>
+  <header class="wrap page-head">
+    <div class="page-head-copy rise">
+      <span class="label">{t.eyebrow}</span>
+      <h1 class="t-h1">{t.heading}</h1>
+      <p class="t-lead muted">{t.lead}</p>
     </div>
-    <div class="filters rise" role="group" aria-label={t.filterLabel} style="animation-delay: 0.3s" data-filters hidden>
-      {
-        filters.map((f) => (
-          <button class="filter" type="button" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
-            {f.label} <span class="n">{pad(f.count)}</span>
-          </button>
-        ))
-      }
-    </div>
-  </section>
+  </header>
 
-  <section class="section">
-    <div class="grid" data-grid>
+  <section class="wrap section">
+    <div class="g12 tiles tiles-ruled">
       {projects.map((project, i) => <ProjectTile project={project} lang={lang} index={i} />)}
-      {
-        Array.from({ length: soon }, (_, i) => (
-          <div class="tile-soon rise" style={`animation-delay: ${(0.3 + (projects.length + i) * 0.09).toFixed(2)}s`} data-soon>
-            <div class="cover-dashed">{t.soonCover}</div>
-            <div class="tile-meta">
-              <span>{t.soonName}</span>
-            </div>
-            <span class="tile-stack">{t.soonNote}</span>
-          </div>
-        ))
-      }
-      {
-        empty.map((e) => (
-          <div class="empty-set" data-empty={e.tag} hidden>
-            <a class="tile tile-empty rise" href={e.url}>
-              <div class="cover-dashed">
-                <span class="soon-badge">
-                  <span class="dot dot-sm blink" aria-hidden="true" />
-                  {t.comingSoon}
-                </span>
-                <span class="soon-chapter">{e.label}</span>
-              </div>
-              <div class="tile-meta">
-                <span class="tile-name">{e.name}</span>
-                <span class="tile-chapter">{t.onTheWay}</span>
-              </div>
-              <span class="tile-stack">{t.appears}</span>
-            </a>
-            {[0.08, 0.16, 0.24].map((d) => (
-              <div class="ghost rise" aria-hidden="true" style={`animation-delay: ${d}s`} />
-            ))}
-          </div>
-        ))
-      }
     </div>
+    <p class="t-body muted more-note">
+      {t.more} <a class="link" href={profile.links.github.url}>{t.github} ↗</a>
+    </p>
   </section>
 </Base>
-
-<script>
-  // Filtros por capítulo: sin JavaScript no se muestran y se ve la rejilla completa.
-  const group = document.querySelector<HTMLElement>('[data-filters]');
-  if (group) {
-    group.hidden = false;
-    const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-    const tiles = [...document.querySelectorAll<HTMLElement>('[data-grid] [data-tags]')];
-    const soon = [...document.querySelectorAll<HTMLElement>('[data-grid] [data-soon]')];
-    const empty = [...document.querySelectorAll<HTMLElement>('[data-grid] [data-empty]')];
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const id = button.dataset.filter!;
-        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-        for (const tile of tiles) tile.hidden = id !== 'all' && !tile.dataset.tags!.split(' ').includes(id);
-        for (const s of soon) s.hidden = id !== 'all';
-        for (const e of empty) e.hidden = e.dataset.empty !== id;
-      });
-    }
-  }
-</script>

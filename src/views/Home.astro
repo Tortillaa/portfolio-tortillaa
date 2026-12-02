@@ -13,80 +13,64 @@ const { lang } = Astro.props;
 const t = ui[lang].home;
 const projects = await getProjects();
 const featured = projects.filter((p) => p.featured);
-const pad = (n: number) => String(n).padStart(2, '0');
-const stats = [
-  { value: pad(projects.length), label: t.stats.projects },
-  { value: pad(spokenLanguages.length), label: t.stats.languages },
-  { value: profile.cityShort, label: t.stats.base },
-];
 ---
 
-<Base lang={lang} page="home" title={t.title} alt={pageUrl(other(lang), 'home')}>
-  <section class="intro">
-    <div class="intro-row">
-      <div class="profile rise">
-        <img class="photo" src={href(profile.avatar)} alt={profile.name} width="72" height="72" />
-        <div class="profile-text">
-          <h1>{profile.name}</h1>
-          <span class="role">{profile.role}</span>
+<Base lang={lang} page="home" title={t.title} alt={pageUrl(other(lang), 'home')} nowBar>
+  <section class="wrap hero">
+    <div class="g12 md-stack hero-grid">
+      <div class="s8 hero-text rise">
+        <div class="hero-copy">
+          <span class="label">{profile.role}</span>
+          <h1 class="t-display">{profile.name}</h1>
+          <p class="t-lead muted hero-intro">{tr(profile.intro, lang)}</p>
+        </div>
+        <div class="actions m-col">
+          <a class="btn btn-primary" href={pageUrl(lang, 'projects')}>{t.ctaProjects}</a>
+          <a class="btn btn-secondary" href={pageUrl(lang, 'journey')}>{t.ctaJourney}</a>
         </div>
       </div>
-
-      <dl class="stats rise" style="animation-delay: 0.08s">
-        {
-          stats.map((s) => (
-            <div class="stat">
-              <dt class="mono-label">{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-
-      <div class="now rise" style="animation-delay: 0.16s">
-        <span class="now-label"><span class="dot blink" aria-hidden="true"></span>{t.now}</span>
-        <span class="now-main">{profile.now.main}</span>
-        <span class="now-sub">{tr(profile.now.sub, lang)}</span>
+      <div class="s4 hero-media m-first rise" style="animation-delay: 0.1s">
+        <img class="photo hero-photo" src={href(profile.avatar)} alt={profile.name} width="360" height="360" />
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="featured-title">
-    <div class="section-head">
-      <h2 id="featured-title">{t.featured} <span class="count">{pad(featured.length)}</span></h2>
-      <a class="btn btn-sm btn-outline" href={pageUrl(lang, 'projects')}>{t.seeAll}</a>
+  <section class="wrap section" aria-labelledby="featured-title">
+    <div class="sec-head">
+      <h2 class="t-h2" id="featured-title">{t.featured}</h2>
+      <a class="link t-small link-tap" href={pageUrl(lang, 'projects')}>{t.seeAll} →</a>
     </div>
-    <div class="grid">
+    <div class="g12 tiles">
       {featured.map((project, i) => <ProjectTile project={project} lang={lang} index={i} />)}
     </div>
   </section>
 
-  <section class="section" aria-labelledby="skills-title">
-    <div class="section-head">
-      <h2 id="skills-title">{t.skillsTitle}</h2>
+  <section class="wrap section" aria-labelledby="skills-title">
+    <div class="sec-head">
+      <h2 class="t-h2" id="skills-title">{t.skillsTitle}</h2>
     </div>
-    <div class="skills-wrap">
-      <div class="skills">
-        <h3 class="mono-label">{t.stack}</h3>
+    <div class="g12 md-stack">
+      <div class="s8 kv-block">
+        <h3 class="label">{t.stack}</h3>
         <dl class="kv">
           {
             skills.map((s) => (
-              <div class="kv-row">
-                <dt class="mono-label">{tr(s.label, lang)}</dt>
-                <dd>{tr(s.items, lang)}</dd>
+              <div class="kv-row kv-skill">
+                <dt class="t-small muted">{s.label[lang]}</dt>
+                <dd class="t-body">{tr(s.items, lang)}</dd>
               </div>
             ))
           }
         </dl>
       </div>
-      <div class="langs">
-        <h3 class="mono-label">{t.languages}</h3>
+      <div class="s4 kv-block">
+        <h3 class="label">{t.languages}</h3>
         <dl class="kv">
           {
             spokenLanguages.map((l) => (
-              <div class="kv-row">
-                <dt>{tr(l.name, lang)}</dt>
-                <dd class="mono-label">{tr(l.level, lang)}</dd>
+              <div class="kv-row kv-pair">
+                <dt class="t-body">{l.name[lang]}</dt>
+                <dd class="t-small muted">{l.level[lang]}</dd>
               </div>
             ))
           }
@@ -95,11 +79,18 @@ const stats = [
     </div>
   </section>
 
-  <section class="cta" aria-labelledby="cta-title">
-    <h2 id="cta-title">{t.ctaTitle}</h2>
-    <div class="actions">
-      <a class="btn btn-light" href={profile.links.linkedin.url}>{t.ctaLinkedin}</a>
-      <a class="btn btn-ghost-light" href={pageUrl(lang, 'contact')}>{t.ctaMore}</a>
+  <section class="cta on-dark" aria-labelledby="cta-title">
+    <div class="wrap cta-inner">
+      <div class="g12 md-stack cta-grid">
+        <div class="s8 cta-copy">
+          <h2 class="t-display" id="cta-title">{t.ctaTitle}</h2>
+          <p class="t-lead cta-text">{t.ctaText}</p>
+        </div>
+        <div class="s4 actions cta-actions m-col">
+          <a class="btn btn-primary" href={profile.links.linkedin.url}>{t.ctaLinkedin}</a>
+          <a class="btn btn-secondary" href={pageUrl(lang, 'contact')}>{t.ctaMore}</a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>

@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile } from '../data/profile';
+import { profile, spokenLanguages } from '../data/profile';
 import { other, pageUrl, tr, ui, type Lang } from '../lib/i18n';
-import { spokenLanguages } from '../data/profile';
 
 interface Props {
   lang: Lang;
@@ -14,25 +13,27 @@ const links = [profile.links.linkedin, profile.links.github];
 ---
 
 <Base lang={lang} page="contact" title={t.title} alt={pageUrl(other(lang), 'contact')}>
-  <div class="contact">
-    <div class="contact-head">
-      <span class="mono-label rise">{t.eyebrow}</span>
-      <h1>
-        <span class="line"><span style="animation-delay: 0.1s">{t.heading}</span></span>
-      </h1>
-      <p class="rise" style="animation-delay: 0.25s">{t.intro}</p>
+  <header class="wrap page-head">
+    <div class="page-head-copy rise">
+      <span class="label">{t.eyebrow}</span>
+      <h1 class="t-h1">{t.heading}</h1>
+      <p class="t-lead muted">{t.lead}</p>
     </div>
+  </header>
 
-    <div class="contact-grid">
-      <ul class="contact-links rise" style="animation-delay: 0.3s">
+  <section class="wrap section">
+    <div class="g12 md-stack contact-grid">
+      <ul class="s8 contact-rows rise" style="animation-delay: 0.1s">
         {
           links.map((l) => (
             <li>
-              <a class="row" href={l.url}>
-                <span class="row-name">{l.label}</span>
-                <span class="row-handle">{l.handle}</span>
-                <span class="arrow" aria-hidden="true">
-                  →
+              <a class="crow" href={l.url}>
+                <span class="crow-text">
+                  <span class="t-h1">{l.label}</span>
+                  <span class="mono muted">{l.handle}</span>
+                </span>
+                <span class="arrow t-h2" aria-hidden="true">
+                  ↗
                 </span>
               </a>
             </li>
@@ -40,26 +41,26 @@ const links = [profile.links.linkedin, profile.links.github];
         }
       </ul>
 
-      <aside class="contact-aside rise" style="animation-delay: 0.4s">
+      <aside class="s4 contact-aside rise" style="animation-delay: 0.2s">
         <div class="open-to">
-          <span class="present"><span class="dot dot-sm blink" aria-hidden="true"></span>{t.openTo}</span>
-          <p>{tr(profile.openTo, lang)}</p>
+          <span class="label">{t.openTo}</span>
+          <p class="t-h3">{tr(profile.openTo, lang)}</p>
         </div>
         <dl class="kv">
-          <div class="kv-row">
-            <dt class="mono-label">{t.location}</dt>
-            <dd>{profile.city}</dd>
+          <div class="kv-row kv-pair">
+            <dt class="t-small muted">{t.location}</dt>
+            <dd class="t-body">{profile.city}</dd>
           </div>
-          <div class="kv-row">
-            <dt class="mono-label">{t.languages}</dt>
-            <dd>{spokenLanguages.map((l) => l.name[lang]).join(' · ')}</dd>
+          <div class="kv-row kv-pair">
+            <dt class="t-small muted">{t.languages}</dt>
+            <dd class="t-body">{spokenLanguages.map((l) => l.name[lang]).join(' · ')}</dd>
           </div>
-          <div class="kv-row">
-            <dt class="mono-label">{t.now}</dt>
-            <dd>{profile.now.main}</dd>
+          <div class="kv-row kv-pair">
+            <dt class="t-small muted">{t.now}</dt>
+            <dd class="t-body">{profile.now.main}</dd>
           </div>
         </dl>
       </aside>
     </div>
-  </div>
+  </section>
 </Base>

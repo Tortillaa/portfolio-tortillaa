@@ -2,40 +2,43 @@
 import Cover from './Cover.astro';
 import type { Project } from '../lib/projects';
 import { tagLabels } from '../data/chapters';
-import { projectUrl, ui, type Lang } from '../lib/i18n';
+import { projectUrl, type Lang } from '../lib/i18n';
 
 interface Props {
   project: Project;
   lang: Lang;
   /** Posición en la rejilla, para escalonar la entrada. */
   index?: number;
-  /** Versión reducida, sin stack ni capítulo (miniaturas de la trayectoria). */
+  /** Versión reducida, solo portada y nombre (miniaturas de la trayectoria). */
   mini?: boolean;
 }
 
 const { project, lang, index = 0, mini = false } = Astro.props;
 const chapter = project.tags.map((tag) => tagLabels[tag][lang]).join(' · ');
+const summary = project.summary[lang];
 ---
 
-<a
-  class="tile rise"
-  href={projectUrl(lang, project.slug)}
-  data-tags={project.tags.join(' ')}
-  style={`animation-delay: ${(0.3 + index * 0.09).toFixed(2)}s`}
->
-  <div class="cover" style={mini ? undefined : `view-transition-name: cover-${project.slug}`}>
-    <Cover glyph={project.glyph} />
-  </div>
-  <div class="tile-meta">
-    <span class="tile-name">{project.repo}</span>
-    {!mini && chapter && <span class="tile-chapter">{chapter}</span>}
-  </div>
-  {
-    !mini && (
-      <div class="tile-sub">
-        <span class="tile-stack">{project.stack}</span>
-        <span class="more">{ui[lang].home.view}</span>
+{
+  mini ? (
+    <a class="tile tile-mini" href={projectUrl(lang, project.slug)}>
+      <div class="cover">
+        <Cover glyph={project.glyph} />
       </div>
-    )
-  }
-</a>
+      <span class="tile-mini-name">{project.repo} →</span>
+    </a>
+  ) : (
+    <a class="tile rise" href={projectUrl(lang, project.slug)} style={`animation-delay: ${(0.15 + index * 0.08).toFixed(2)}s`}>
+      <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
+        <Cover glyph={project.glyph} />
+      </div>
+      <div class="tile-body">
+        <div class="tile-head">
+          <h3 class="t-h3 tile-name">{project.repo}</h3>
+          {chapter && <span class="label">{chapter}</span>}
+        </div>
+        {summary && <p class="t-body muted tile-desc">{summary}</p>}
+        {project.stack && <span class="mono-s muted">{project.stack}</span>}
+      </div>
+    </a>
+  )
+}

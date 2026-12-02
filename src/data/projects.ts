@@ -12,6 +12,9 @@ export interface ProjectMeta {
   chapter?: string;
   glyph: Glyph;
   stack: string;
+  /** Una línea para la casilla de la rejilla. */
+  summary: Localized;
+  /** El párrafo de la ficha. */
   description: Localized;
   facts: { label: Localized; value: string }[];
   why?: Localized;
@@ -28,6 +31,10 @@ export const projectMeta: ProjectMeta[] = [
     chapter: '04',
     glyph: 'kanban',
     stack: 'Node.js ≥22 · ESM · 0 deps',
+    summary: {
+      es: 'Fábrica de software para agentes de código: tablero kanban local, agentes de un solo rol y merge gate.',
+      en: 'A software factory for coding agents: a local kanban board, single-role agents and a merge gate.',
+    },
     description: {
       es: 'Fábrica de software para agentes de código, con tablero kanban local, agentes de un solo rol (spec, build, review, merge) y merge gate. Corre en Orca, con Claude Code y Grok.',
       en: 'A software factory for coding agents: a local kanban board, single-role agents (spec, build, review, merge) and a merge gate. Runs in Orca, with Claude Code and Grok.',
@@ -46,6 +53,10 @@ export const projectMeta: ProjectMeta[] = [
     chapter: '02',
     glyph: 'grid',
     stack: 'Astro · GitHub Pages',
+    summary: {
+      es: 'Esta web: diseñada desde cero, construida con Astro y publicada en GitHub Pages.',
+      en: 'This site: designed from scratch, built with Astro and published on GitHub Pages.',
+    },
     description: {
       es: 'Esta misma web: Astro sin framework en el cliente, animaciones en CSS, en español e inglés, y publicada en GitHub Pages.',
       en: 'This very site: Astro with no client-side framework, CSS animations, in Spanish and English, published on GitHub Pages.',

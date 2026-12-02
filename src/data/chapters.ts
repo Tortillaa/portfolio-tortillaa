@@ -8,9 +8,6 @@ export const tagLabels: Record<Tag, Localized> = {
   ia: { es: 'IA', en: 'AI' },
 };
 
-/** Capítulo de la trayectoria que corresponde a cada filtro de proyectos. */
-export const tagChapter: Record<Tag, string> = { desarrollo: '02', datos: '03', ia: '04' };
-
 export interface Chapter {
   num: string;
   title: Localized;
@@ -20,8 +17,6 @@ export interface Chapter {
   bullets?: Localized[];
   /** Slugs de los proyectos que salieron de este capítulo. */
   projects?: string[];
-  /** Muestra el hueco "En camino" cuando el capítulo aún no tiene repo. */
-  soon?: boolean;
   present?: boolean;
 }
 
@@ -64,10 +59,10 @@ export const chapters: Chapter[] = [
     num: '03',
     title: { es: 'Datos', en: 'Data' },
     period: { es: 'primer trabajo', en: 'first job' },
-    place: { es: 'Data analyst intern · Foxize · Barcelona, híbrido', en: 'Data analyst intern · Foxize · Barcelona, hybrid' },
+    place: { es: 'Data Engineer · Foxize · Barcelona, híbrido', en: 'Data Engineer · Foxize · Barcelona, hybrid' },
     text: {
-      es: 'En las prácticas me pasé al análisis de datos. Ahora diseño procesos ETL que convierten datos en bruto en ideas claras para tomar decisiones.',
-      en: 'During my internship I moved into data. I now design ETL processes that turn raw data into clear insights for decision-making.',
+      es: 'En las prácticas me pasé a la ingeniería de datos. Ahora diseño procesos ETL que convierten datos en bruto en ideas claras para tomar decisiones.',
+      en: 'During my internship I moved into data engineering. I now design ETL processes that turn raw data into clear insights for decision-making.',
     },
     bullets: [
       { es: 'Diseño y ejecución de procesos ETL con Python y SQL', en: 'Designing and running ETL processes with Python and SQL' },
@@ -77,7 +72,6 @@ export const chapters: Chapter[] = [
       },
       { es: 'Bases técnicas para procesos de datos escalables y mantenibles', en: 'Technical foundations for scalable, maintainable data processes' },
     ],
-    soon: true,
   },
   {
     num: '04',

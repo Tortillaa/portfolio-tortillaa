@@ -16,9 +16,11 @@ interface Props {
   /** La misma página en el otro idioma (toggle ES/EN y hreflang). */
   alt: string;
   description?: string;
+  /** Muestra la franja AHORA encima de la cabecera. */
+  nowBar?: boolean;
 }
 
-const { lang, title, page, alt, description = ui[lang].meta.description } = Astro.props;
+const { lang, title, page, alt, description = ui[lang].meta.description, nowBar = false } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const altAbsolute = new URL(alt, site).href;
@@ -52,7 +54,7 @@ const ogImage = new URL(href(profile.avatar), site).href;
   </head>
   <body>
     <a class="skip-link" href="#main">{ui[lang].skip}</a>
-    <Header lang={lang} page={page} alt={alt} />
+    <Header lang={lang} page={page} alt={alt} nowBar={nowBar} />
     <main id="main">
       <slot />
     </main>

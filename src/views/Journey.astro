@@ -11,73 +11,63 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].journey;
-const tp = ui[lang].projects;
 const projects = await getProjects();
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
 ---
 
 <Base lang={lang} page="journey" title={t.title} alt={pageUrl(other(lang), 'journey')}>
-  <section class="story-intro">
-    <span class="mono-label rise">{t.eyebrow}</span>
-    <h1 class="lead-text">
-      {
-        t.lines.map((line, i) => (
-          <span class="line">
-            <span class:list={{ dim: i === t.lines.length - 1 }} style={`animation-delay: ${0.1 + i * 0.1}s`}>
-              {line}
-            </span>
-          </span>
-        ))
-      }
-    </h1>
-  </section>
+  <header class="wrap page-head">
+    <div class="page-head-copy rise">
+      <span class="label">{t.eyebrow}</span>
+      <h1 class="t-h1">{t.heading}</h1>
+      <p class="t-lead muted">{t.lead}</p>
+    </div>
+  </header>
 
-  <ol class="chapters">
-    {
-      chapters.map((c) => {
-        const own = (c.projects ?? []).map((slug) => bySlug.get(slug)).filter((p) => p !== undefined);
-        return (
-          <li class="chapter" id={`capitulo-${c.num}`}>
-            <div class="chapter-head">
-              <span class="chapter-num">{c.num}</span>
-              <span class="chapter-period">{c.period[lang]}</span>
-              {c.present && (
-                <span class="present">
-                  <span class="dot dot-sm blink" aria-hidden="true" />
-                  {t.present}
-                </span>
-              )}
-            </div>
-            <div class="chapter-body">
-              <div>
-                <h2>{c.title[lang]}</h2>
-                <span class="chapter-place">{c.place[lang]}</span>
-              </div>
-              <p class="chapter-text">{c.text[lang]}</p>
-              {c.bullets && (
-                <ul class="chapter-bullets">
-                  {c.bullets.map((b) => (
-                    <li>{b[lang]}</li>
-                  ))}
-                </ul>
-              )}
-              {(own.length > 0 || c.soon) && (
-                <div class="chapter-projects">
-                  {own.map((p) => (
-                    <ProjectTile project={p} lang={lang} mini />
-                  ))}
-                  {c.soon && (
-                    <a class="tile-soon" href={pageUrl(lang, 'projects')}>
-                      <div class="cover-dashed">{tp.soonCover}</div>
-                      <span class="tile-meta">{tp.soonName}</span>
-                    </a>
+  <section class="wrap section">
+    <ol class="chapters">
+      {
+        chapters.map((c) => {
+          const own = (c.projects ?? []).map((slug) => bySlug.get(slug)).filter((p) => p !== undefined);
+          return (
+            <li class="chapter" id={`capitulo-${c.num}`}>
+              <div class="g12 chapter-grid">
+                <div class="s3 chapter-head">
+                  <span class="mono muted">{c.num}</span>
+                  <span class="label">{c.period[lang]}</span>
+                  {c.present && (
+                    <span class="label present">
+                      <span class="dot" aria-hidden="true" />
+                      {t.present}
+                    </span>
                   )}
                 </div>
-              )}
-            </div>
-          </li>
-        );
-      })
-    }
-  </ol>
+                <div class="s9 chapter-body">
+                  <div class="chapter-title">
+                    <h2 class="t-h2">{c.title[lang]}</h2>
+                    <span class="t-small muted">{c.place[lang]}</span>
+                  </div>
+                  <p class="t-body chapter-text">{c.text[lang]}</p>
+                  {c.bullets && (
+                    <ul class="t-body chapter-bullets">
+                      {c.bullets.map((b) => (
+                        <li>{b[lang]}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {own.length > 0 && (
+                    <div class="chapter-projects">
+                      {own.map((p) => (
+                        <ProjectTile project={p} lang={lang} mini />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
 </Base>

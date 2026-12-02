@@ -5,16 +5,23 @@ export const profile = {
   name: 'Aitor Pérez',
   nick: 'Tortillaa',
   city: 'Barcelona',
-  cityShort: 'BCN',
   avatar: '/images/avatar.jpg',
   role: 'Data Engineer · AI Engineer',
+  intro: {
+    es: 'Uno software y análisis de datos para crear tecnología útil, desde Barcelona.',
+    en: 'I bridge software and data analysis to build useful technology, from Barcelona.',
+  } as Localized,
   now: {
-    main: 'Data analyst intern · Foxize',
-    sub: { es: 'Máster en IA y Big Data · Monlau', en: 'Master’s in AI & Big Data · Monlau' } as Localized,
+    main: 'Data Engineer · Foxize',
+    /** La franja AHORA de arriba del inicio. */
+    line: {
+      es: 'Data Engineer en Foxize · Máster en IA y Big Data en Monlau',
+      en: 'Data Engineer at Foxize · Master’s in AI & Big Data at Monlau',
+    } as Localized,
   },
   openTo: {
     es: 'Proyectos de automatización con IA y de datos, construidos con tecnologías nuevas.',
-    en: 'AI automation and data projects, built with new technology.',
+    en: 'AI automation and data projects, built with new technologies.',
   } as Localized,
   links: {
     linkedin: { label: 'LinkedIn', handle: 'in/aitor-perez-2b070b2b1', url: 'https://www.linkedin.com/in/aitor-perez-2b070b2b1' },
@@ -22,21 +29,21 @@ export const profile = {
   },
 };
 
-export const skills: { label: string | Localized; items: string | Localized }[] = [
-  { label: { es: 'Lenguajes', en: 'Programming' }, items: 'Python · Java · JavaScript · TypeScript · SQL · HTML · CSS · XML' },
+export const skills: { label: Localized; items: string | Localized }[] = [
+  { label: { es: 'Lenguajes', en: 'Languages' }, items: 'Python · Java · JavaScript · TypeScript · SQL · HTML · CSS · XML' },
   { label: { es: 'Datos', en: 'Data' }, items: 'ETL · Python · SQL · MySQL · Parquet' },
   { label: { es: 'Frontend y móvil', en: 'Frontend & mobile' }, items: 'React · React Native' },
-  { label: 'Backend / tools', items: 'Node.js · Docker · Git · GitHub · GitLab' },
+  { label: { es: 'Backend y herramientas', en: 'Backend & tools' }, items: 'Node.js · Docker · Git · GitHub · GitLab' },
   {
     label: { es: 'Sistemas', en: 'Systems' },
     items: { es: 'Windows · Linux · Redes locales · Hardware', en: 'Windows · Linux · Local networks · Hardware' },
   },
-  { label: { es: 'Herramientas IA', en: 'AI tools' }, items: 'Claude Code · Cursor · Windsurf · GrokBot · Orca' },
-  { label: { es: 'Intereses', en: 'Interests' }, items: { es: 'IA · Automatizaciones · Ciberseguridad', en: 'AI · Automation · Cybersecurity' } },
+  { label: { es: 'Herramientas de IA', en: 'AI tools' }, items: 'Claude Code · Cursor · Windsurf · GrokBot · Orca ADE' },
+  { label: { es: 'Intereses', en: 'Interests' }, items: { es: 'IA · Automatización · Ciberseguridad', en: 'AI · Automation · Cybersecurity' } },
 ];
 
-export const spokenLanguages: { name: Localized; level: string | Localized }[] = [
+export const spokenLanguages: { name: Localized; level: Localized }[] = [
   { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
   { name: { es: 'Catalán', en: 'Catalan' }, level: { es: 'Nativo', en: 'Native' } },
-  { name: { es: 'Inglés', en: 'English' }, level: 'First Certificate · Oxford School' },
+  { name: { es: 'Inglés', en: 'English' }, level: { es: 'First Certificate', en: 'First Certificate' } },
 ];
