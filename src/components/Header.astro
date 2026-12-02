@@ -46,15 +46,6 @@ const items = pages.map((id, i) => ({
       </aside>
     )
   }
-  <script is:inline>
-    // Antes de pintar: si ya se cerró la franja AHORA, no vuelve a aparecer.
-    try {
-      if (localStorage.getItem('tortillaa-now-closed') === '1') {
-        const nowBar = document.getElementById('now-bar');
-        if (nowBar) nowBar.hidden = true;
-      }
-    } catch (e) {}
-  </script>
 
   <header class="site-header wrap">
     <a class="brand" href={pageUrl(lang, 'home')}>
@@ -122,14 +113,9 @@ const items = pages.map((id, i) => ({
     if (e.matches) menu?.close();
   });
 
-  // La franja AHORA se cierra con la cruz y no vuelve a salir en este navegador.
+  // La cruz cierra la franja AHORA solo en esta vista: al recargar o volver al inicio aparece otra vez.
   document.querySelector('[data-now-close]')?.addEventListener('click', () => {
     const bar = document.getElementById('now-bar');
     if (bar) bar.hidden = true;
-    try {
-      localStorage.setItem('tortillaa-now-closed', '1');
-    } catch {
-      // Sin almacenamiento (modo privado estricto): se cierra solo en esta visita.
-    }
   });
 </script>
