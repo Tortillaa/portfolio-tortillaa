@@ -39,7 +39,7 @@ export const interests: Localized[] = [
 
 export const skills: { label: Localized; items: string | Localized }[] = [
   { label: { es: 'Lenguajes', en: 'Languages' }, items: 'Python · Java · JavaScript · TypeScript · SQL · HTML · CSS · XML' },
-  { label: { es: 'Datos', en: 'Data' }, items: 'ETL · Python · SQL · MySQL · Parquet' },
+  { label: { es: 'Datos', en: 'Data' }, items: 'ETL · Python · Pandas · SQL · MySQL · Parquet' },
   { label: { es: 'Frontend y móvil', en: 'Frontend & mobile' }, items: 'React · React Native' },
   { label: { es: 'Backend y herramientas', en: 'Backend & tools' }, items: 'Node.js · Docker · Git · GitHub · GitLab' },
   {
