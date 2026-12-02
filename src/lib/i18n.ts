@@ -34,7 +34,6 @@ export const ui = {
     skip: 'Saltar al contenido',
     brandDesc: 'Portfolio',
     now: 'Ahora',
-    closeNow: 'Cerrar aviso',
     home: {
       title: 'Aitor Pérez · Data & AI Engineer',
       ctaProjects: 'Ver proyectos',
@@ -106,7 +105,6 @@ export const ui = {
     skip: 'Skip to content',
     brandDesc: 'Portfolio',
     now: 'Now',
-    closeNow: 'Dismiss',
     home: {
       title: 'Aitor Pérez · Data & AI Engineer',
       ctaProjects: 'See projects',

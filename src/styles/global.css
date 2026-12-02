@@ -296,20 +296,18 @@ ol {
   align-items: center;
 }
 
-/* ═════════════ Franja AHORA ═════════════ */
+/* ═════════════ Franja AHORA (solo en el inicio, fija arriba al hacer scroll) ═════════════ */
 .now-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--ink);
   color: var(--paper);
 }
-.now-inner {
-  min-height: 48px;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
-  gap: 8px;
-}
 .now-text {
-  padding: 12px 0;
+  min-height: 48px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -327,22 +325,6 @@ ol {
 }
 .now-tag .label {
   color: var(--on-dark-muted);
-}
-.now-close {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--on-dark-muted);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s ease;
-}
-.now-close:hover {
-  color: var(--paper);
 }
 
 /* Punto en directo */

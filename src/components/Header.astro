@@ -24,28 +24,22 @@ const items = pages.map((id, i) => ({
 }));
 ---
 
+{
+  /* Franja AHORA: hija directa del body para que se quede fija arriba al hacer scroll. */
+  nowBar && (
+    <aside class="now-bar" aria-label={t.now}>
+      <p class="wrap now-text">
+        <span class="now-tag">
+          <span class="dot blink" aria-hidden="true" />
+          <span class="label">{t.now}</span>
+        </span>
+        <span>{tr(profile.now.line, lang)}</span>
+      </p>
+    </aside>
+  )
+}
+
 <div class="site-top">
-  {
-    nowBar && (
-      <aside class="now-bar" id="now-bar" aria-label={t.now}>
-        <div class="wrap now-inner">
-          <span aria-hidden="true" />
-          <p class="now-text">
-            <span class="now-tag">
-              <span class="dot blink" aria-hidden="true" />
-              <span class="label">{t.now}</span>
-            </span>
-            <span>{tr(profile.now.line, lang)}</span>
-          </p>
-          <button class="now-close" type="button" aria-label={t.closeNow} title={t.closeNow} data-now-close>
-            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M1 1l10 10M11 1L1 11" />
-            </svg>
-          </button>
-        </div>
-      </aside>
-    )
-  }
 
   <header class="site-header wrap">
     <a class="brand" href={pageUrl(lang, 'home')}>
@@ -111,11 +105,5 @@ const items = pages.map((id, i) => ({
   // Si se agranda la ventana con el menú abierto, se cierra: en escritorio no existe.
   matchMedia('(min-width: 641px)').addEventListener('change', (e) => {
     if (e.matches) menu?.close();
-  });
-
-  // La cruz cierra la franja AHORA solo en esta vista: al recargar o volver al inicio aparece otra vez.
-  document.querySelector('[data-now-close]')?.addEventListener('click', () => {
-    const bar = document.getElementById('now-bar');
-    if (bar) bar.hidden = true;
   });
 </script>
