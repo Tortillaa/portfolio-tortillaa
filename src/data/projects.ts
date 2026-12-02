@@ -15,8 +15,8 @@ export interface ProjectMeta {
   /** Nombre del repo en github.com/Tortillaa. */
   repo: string;
   tags: Tag[];
-  /** Número del capítulo de la trayectoria al que pertenece. */
-  chapter?: string;
+  /** Etapa de la trayectoria de la que salió (id en `src/data/chapters.ts`). */
+  stage?: string;
   /**
    * Capturas del proyecto (4:3), en `public/images/projects/<slug>/`.
    * La primera es la portada de la rejilla; en la ficha se ven todas en diapositivas.
@@ -40,7 +40,7 @@ export const projectMeta: ProjectMeta[] = [
     slug: 'prz-factory',
     repo: 'prz-factory',
     tags: ['ia', 'desarrollo'],
-    chapter: '04',
+    stage: 'master',
     stack: 'Node.js ≥22 · ESM · 0 deps',
     summary: {
       es: 'Fábrica de software para agentes de código: tablero kanban local, agentes de un solo rol y merge gate.',
@@ -61,7 +61,7 @@ export const projectMeta: ProjectMeta[] = [
     slug: 'portfolio-tortillaa',
     repo: 'portfolio-tortillaa',
     tags: ['desarrollo'],
-    chapter: '02',
+    stage: 'desarrollo',
     stack: 'Astro · GitHub Pages',
     summary: {
       es: 'Esta web: diseñada desde cero, construida con Astro y publicada en GitHub Pages.',

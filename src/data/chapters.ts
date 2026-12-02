@@ -8,23 +8,31 @@ export const tagLabels: Record<Tag, Localized> = {
   ia: { es: 'IA', en: 'AI' },
 };
 
-export interface Chapter {
-  num: string;
-  title: Localized;
+/** Las dos líneas de la trayectoria. */
+export type Track = 'studies' | 'work';
+
+/** Una etapa de una de las dos líneas. */
+export interface Stage {
+  /** Ancla de la etapa (`#etapa-<id>`) y referencia desde los proyectos. */
+  id: string;
+  track: Track;
   period: Localized;
+  title: Localized;
   place: Localized;
   text: Localized;
   bullets?: Localized[];
-  /** Slugs de los proyectos que salieron de este capítulo. */
+  /** Slugs de los proyectos que salieron de esta etapa. */
   projects?: string[];
+  /** Etapa actual: se marca como «Presente». */
   present?: boolean;
 }
 
-export const chapters: Chapter[] = [
+export const stages: Stage[] = [
   {
-    num: '00',
+    id: 'origen',
+    track: 'studies',
+    period: { es: 'Infancia', en: 'Childhood' },
     title: { es: 'Origen', en: 'Origin' },
-    period: { es: 'infancia', en: 'childhood' },
     place: { es: 'Scratch', en: 'Scratch' },
     text: {
       es: 'Desde pequeño tenía claro a qué me quería dedicar: empecé con juegos en Scratch y fui escalando, por eso me gusta estar al día con las tecnologías.',
@@ -32,9 +40,10 @@ export const chapters: Chapter[] = [
     },
   },
   {
-    num: '01',
+    id: 'sistemas',
+    track: 'studies',
+    period: { es: 'Grado medio', en: 'Vocational degree' },
     title: { es: 'Sistemas', en: 'Systems' },
-    period: { es: 'grado medio', en: 'vocational degree' },
     place: { es: 'Sistemas Microinformáticos y Redes · Torre de Malla', en: 'IT Systems and Networks · Torre de Malla' },
     text: {
       es: 'La base: Windows, Linux, redes locales y hardware.',
@@ -42,9 +51,10 @@ export const chapters: Chapter[] = [
     },
   },
   {
-    num: '02',
+    id: 'desarrollo',
+    track: 'studies',
+    period: { es: 'Grado superior', en: 'Higher vocational degree' },
     title: { es: 'Desarrollo', en: 'Development' },
-    period: { es: 'grado superior', en: 'higher vocational degree' },
     place: {
       es: 'Desarrollo de Aplicaciones Multiplataforma · Escola del Treball',
       en: 'Cross-platform App Development · Escola del Treball',
@@ -56,27 +66,21 @@ export const chapters: Chapter[] = [
     projects: ['portfolio-tortillaa'],
   },
   {
-    num: '03',
-    title: { es: 'Datos', en: 'Data' },
-    period: { es: 'primer trabajo', en: 'first job' },
-    place: { es: 'Data Engineer · Foxize · Barcelona, híbrido', en: 'Data Engineer · Foxize · Barcelona, hybrid' },
+    id: 'practicas',
+    track: 'work',
+    period: { es: 'Prácticas', en: 'Internship' },
+    title: { es: 'De las prácticas a los datos', en: 'From internship to data' },
+    place: { es: 'Foxize · Barcelona, híbrido', en: 'Foxize · Barcelona, hybrid' },
     text: {
-      es: 'En las prácticas me pasé a la ingeniería de datos. Ahora diseño procesos ETL que convierten datos en bruto en ideas claras para tomar decisiones.',
-      en: 'During my internship I moved into data engineering. I now design ETL processes that turn raw data into clear insights for decision-making.',
+      es: 'Entré en Foxize en prácticas y me pasé a la ingeniería de datos.',
+      en: 'I joined Foxize as an intern and moved into data engineering.',
     },
-    bullets: [
-      { es: 'Diseño y ejecución de procesos ETL con Python y SQL', en: 'Designing and running ETL processes with Python and SQL' },
-      {
-        es: 'Optimización de flujos poco eficientes hacia pipelines ETL reutilizables',
-        en: 'Turning inefficient workflows into reusable ETL pipelines',
-      },
-      { es: 'Bases técnicas para procesos de datos escalables y mantenibles', en: 'Technical foundations for scalable, maintainable data processes' },
-    ],
   },
   {
-    num: '04',
-    title: { es: 'IA', en: 'AI' },
-    period: { es: 'máster', en: 'master’s' },
+    id: 'master',
+    track: 'studies',
+    period: { es: 'Máster', en: 'Master’s' },
+    title: { es: 'IA y Big Data', en: 'AI and Big Data' },
     place: {
       es: 'Máster FP en Inteligencia Artificial y Big Data · Monlau',
       en: 'Master’s in Artificial Intelligence and Big Data · Monlau',
@@ -88,4 +92,39 @@ export const chapters: Chapter[] = [
     projects: ['prz-factory'],
     present: true,
   },
+  {
+    id: 'data-engineer',
+    track: 'work',
+    period: { es: 'Ahora', en: 'Now' },
+    title: { es: 'Data Engineer', en: 'Data Engineer' },
+    place: { es: 'Foxize · Barcelona, híbrido', en: 'Foxize · Barcelona, hybrid' },
+    text: {
+      es: 'Diseño procesos ETL que convierten datos en bruto en ideas claras para tomar decisiones.',
+      en: 'I design ETL processes that turn raw data into clear insights for decision-making.',
+    },
+    bullets: [
+      { es: 'Diseño y ejecución de procesos ETL con Python y SQL', en: 'Designing and running ETL processes with Python and SQL' },
+      {
+        es: 'Optimización de flujos poco eficientes hacia pipelines ETL reutilizables',
+        en: 'Turning inefficient workflows into reusable ETL pipelines',
+      },
+      { es: 'Bases técnicas para procesos de datos escalables y mantenibles', en: 'Technical foundations for scalable, maintainable data processes' },
+    ],
+    present: true,
+  },
 ];
+
+/**
+ * Cronología compartida de las dos líneas. Cada fila es un momento: a la izquierda la etapa
+ * de estudios y a la derecha la profesional que ocurren a la vez (null si esa línea no tiene
+ * nada en ese momento). Para añadir una etapa: se crea en `stages` y se coloca aquí.
+ */
+export const timeline: [studies: string | null, work: string | null][] = [
+  ['origen', null],
+  ['sistemas', null],
+  ['desarrollo', null],
+  [null, 'practicas'],
+  ['master', 'data-engineer'],
+];
+
+export const stageById = (id: string) => stages.find((s) => s.id === id);

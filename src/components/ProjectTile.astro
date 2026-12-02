@@ -9,39 +9,26 @@ interface Props {
   lang: Lang;
   /** Posición en la rejilla, para escalonar la entrada. */
   index?: number;
-  /** Versión reducida, solo portada y nombre (miniaturas de la trayectoria). */
-  mini?: boolean;
 }
 
-const { project, lang, index = 0, mini = false } = Astro.props;
-const chapter = project.tags.map((tag) => tagLabels[tag][lang]).join(' · ');
+const { project, lang, index = 0 } = Astro.props;
+const area = project.tags.map((tag) => tagLabels[tag][lang]).join(' · ');
 const summary = project.summary[lang];
 // La portada es la primera captura; sin capturas, la imagen por defecto (decorativa).
 const first = project.images?.[0];
 const cover = { src: href(first?.src ?? defaultCover), alt: first ? first.alt[lang] : '' };
 ---
 
-{
-  mini ? (
-    <a class="tile tile-mini" href={projectUrl(lang, project.slug)}>
-      <div class="cover">
-        <img class="cover-img" src={cover.src} alt={cover.alt} width="1200" height="900" loading="lazy" decoding="async" />
-      </div>
-      <span class="tile-mini-name">{project.repo} →</span>
-    </a>
-  ) : (
-    <a class="tile rise" href={projectUrl(lang, project.slug)} style={`animation-delay: ${(0.15 + index * 0.08).toFixed(2)}s`}>
-      <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
-        <img class="cover-img" src={cover.src} alt={cover.alt} width="1200" height="900" loading="lazy" decoding="async" />
-      </div>
-      <div class="tile-body">
-        <div class="tile-head">
-          <h3 class="t-h3 tile-name">{project.repo}</h3>
-          {chapter && <span class="label">{chapter}</span>}
-        </div>
-        {summary && <p class="t-body muted tile-desc">{summary}</p>}
-        {project.stack && <span class="mono-s muted">{project.stack}</span>}
-      </div>
-    </a>
-  )
-}
+<a class="tile rise" href={projectUrl(lang, project.slug)} style={`animation-delay: ${(0.15 + index * 0.08).toFixed(2)}s`}>
+  <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
+    <img class="cover-img" src={cover.src} alt={cover.alt} width="1200" height="900" loading="lazy" decoding="async" />
+  </div>
+  <div class="tile-body">
+    <div class="tile-head">
+      <h3 class="t-h3 tile-name">{project.repo}</h3>
+      {area && <span class="label">{area}</span>}
+    </div>
+    {summary && <p class="t-body muted tile-desc">{summary}</p>}
+    {project.stack && <span class="mono-s muted">{project.stack}</span>}
+  </div>
+</a>

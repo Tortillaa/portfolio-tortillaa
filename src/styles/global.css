@@ -733,16 +733,6 @@ ol {
   border-top: 1px solid var(--line);
 }
 
-/* Miniatura (trayectoria) */
-.tile-mini {
-  width: 204px;
-  gap: 8px;
-}
-.tile-mini-name {
-  font-size: 14px;
-  font-weight: 500;
-}
-
 /* ═════════════ Ficha de proyecto ═════════════ */
 /* Diapositivas de la ficha */
 .gallery {
@@ -824,56 +814,126 @@ ol {
   padding-top: 16px;
 }
 
-/* ═════════════ Trayectoria ═════════════ */
-.chapters {
+/* ═════════════ Trayectoria: dos líneas en paralelo ═════════════ */
+/* Cada etapa cuelga de una línea vertical de 1 px. Cuadrado = etapa cerrada, punto rojo = presente.
+   Cada fila es un mismo momento en las dos líneas; el nodo se alinea con la etiqueta. */
+.tl-tracks {
+  border-top: 1px solid var(--ink);
+  padding-top: 16px;
+  row-gap: 0;
+}
+.tl-track {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 48px;
+}
+.tl-rows {
   list-style: none;
   padding: 0;
-  border-top: 1px solid var(--ink);
 }
-.chapter {
-  padding: 48px 0;
-  border-bottom: 1px solid var(--line);
+.tl-row {
+  row-gap: 0;
+}
+.tl-ev {
+  position: relative;
+  padding: 0 0 56px 32px;
+  border-left: 1px solid var(--ink);
   scroll-margin-top: 24px;
 }
-.chapter-grid {
-  row-gap: 16px;
+.tl-ev.is-pre {
+  border-left: 1px dashed #bdbdbd;
+  min-height: 56px;
 }
-.chapter-head {
+.tl-ev.is-post {
+  border-left-color: transparent;
+}
+/* Última etapa de una línea: la línea llega al nodo y se corta */
+.tl-ev.is-last,
+.tl-ev.is-last-d {
+  border-left-color: transparent;
+}
+.tl-ev.is-last::before,
+.tl-ev.is-last-d::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  height: 8px;
+  border-left: 1px solid var(--ink);
+}
+.tl-node {
+  position: absolute;
+  left: -6px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  background: var(--ink);
+}
+.tl-node.is-now {
+  background: var(--live);
+  border-radius: 50%;
+}
+.tl-head {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
 }
 .present {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   color: var(--live);
 }
-.chapter-body {
+.tl-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
+  max-width: 520px;
 }
-.chapter-title {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.tl-content > .t-body {
+  margin-top: 4px;
 }
-.chapter-text,
-.chapter-bullets {
-  max-width: 640px;
-}
-.chapter-bullets {
+.tl-bullets {
   padding-left: 20px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.chapter-projects {
-  display: flex;
-  flex-wrap: wrap;
+.tl-repo {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+/* Intereses: fuera de la línea de tiempo, en su propio bloque */
+.int-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
-  padding-top: 8px;
+}
+.int-item {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Solo en móvil / solo en escritorio */
+.m-only {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ═════════════ Contacto ═════════════ */
@@ -964,9 +1024,9 @@ ol {
   animation: live 1.6s ease-in-out infinite;
 }
 
-/* Trayectoria: cada capítulo aparece al llegar a él */
+/* Trayectoria: cada etapa aparece al llegar a ella */
 @supports (animation-timeline: view()) {
-  .chapter {
+  .tl-ev:not(.tl-gap) .tl-content {
     animation: rise linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 40%;
@@ -1069,8 +1129,35 @@ ol {
     flex: none;
   }
 
-  .chapter {
-    padding: 32px 0;
+  .m-hide {
+    display: none !important;
+  }
+  .m-only {
+    display: block;
+  }
+  .tl-head .m-only {
+    display: inline;
+  }
+  .g12.tl-row {
+    row-gap: 0;
+  }
+  .tl-tracks-m {
+    padding-bottom: 32px;
+  }
+  .tl-ev {
+    padding-left: 24px;
+    padding-bottom: 40px;
+  }
+  /* En móvil las dos líneas se funden en una: solo se corta la última etapa de todas */
+  .tl-ev.is-last-d {
+    border-left-color: var(--ink);
+  }
+  .tl-ev.is-last-d::before {
+    display: none;
+  }
+  .int-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
   .crow {
     padding: 24px 16px;

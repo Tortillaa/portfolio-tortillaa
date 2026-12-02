@@ -29,6 +29,14 @@ export const profile = {
   },
 };
 
+/** Lo que sigo de cerca. Sale en «Conocimientos» del inicio y en su propio bloque de la trayectoria. */
+export const interests: Localized[] = [
+  { es: 'IA', en: 'AI' },
+  { es: 'Big Data', en: 'Big Data' },
+  { es: 'Automatización', en: 'Automation' },
+  { es: 'Ciberseguridad', en: 'Cybersecurity' },
+];
+
 export const skills: { label: Localized; items: string | Localized }[] = [
   { label: { es: 'Lenguajes', en: 'Languages' }, items: 'Python · Java · JavaScript · TypeScript · SQL · HTML · CSS · XML' },
   { label: { es: 'Datos', en: 'Data' }, items: 'ETL · Python · SQL · MySQL · Parquet' },
@@ -39,7 +47,7 @@ export const skills: { label: Localized; items: string | Localized }[] = [
     items: { es: 'Windows · Linux · Redes locales · Hardware', en: 'Windows · Linux · Local networks · Hardware' },
   },
   { label: { es: 'Herramientas de IA', en: 'AI tools' }, items: 'Claude Code · Cursor · Windsurf · GrokBot · Orca ADE' },
-  { label: { es: 'Intereses', en: 'Interests' }, items: { es: 'IA · Big Data · Automatización · Ciberseguridad', en: 'AI · Big Data · Automation · Cybersecurity' } },
+  { label: { es: 'Intereses', en: 'Interests' }, items: { es: interests.map((i) => i.es).join(' · '), en: interests.map((i) => i.en).join(' · ') } },
 ];
 
 export const spokenLanguages: { name: Localized; level: Localized }[] = [
