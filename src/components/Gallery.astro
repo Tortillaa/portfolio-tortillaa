@@ -1,0 +1,93 @@
+---
+import type { Project } from '../lib/projects';
+import { defaultCover } from '../data/projects';
+import { href, ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = ui[lang].project;
+const images = project.images ?? [];
+---
+
+{
+  images.length === 0 ? (
+    <div class="cover" style={`view-transition-name: cover-${project.slug}`}>
+      <img class="cover-img" src={href(defaultCover)} alt="" width="1200" height="900" />
+    </div>
+  ) : (
+    <section class="gallery" aria-label={t.gallery} data-gallery>
+      <div class="cover gallery-track" style={`view-transition-name: cover-${project.slug}`} tabindex="0" data-track>
+        {images.map((img, i) => (
+          <figure class="gallery-slide">
+            <img
+              class="cover-img"
+              src={href(img.src)}
+              alt={img.alt[lang]}
+              width="1200"
+              height="900"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </figure>
+        ))}
+      </div>
+      {images.length > 1 && (
+        <div class="gallery-bar">
+          <span class="mono-s muted" data-count aria-live="polite">
+            1 / {images.length}
+          </span>
+          <div class="gallery-btns">
+            <button class="icon-btn" type="button" aria-label={t.prev} data-prev>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M10 3L5 8l5 5" />
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label={t.next} data-next>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M6 3l5 5-5 5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+<script>
+  // Diapositivas: se pasan deslizando (scroll-snap), con las flechas o con el teclado.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const track = gallery.querySelector<HTMLElement>('[data-track]');
+    const count = gallery.querySelector<HTMLElement>('[data-count]');
+    if (!track) continue;
+    const total = track.children.length;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (step: number) => {
+      const next = (current() + step + total) % total;
+      track.scrollTo({ left: next * track.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    gallery.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
+    gallery.querySelector('[data-next]')?.addEventListener('click', () => go(1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        go(1);
+      }
+    });
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (count) count.textContent = `${current() + 1} / ${total}`;
+      },
+      { passive: true },
+    );
+  }
+</script>

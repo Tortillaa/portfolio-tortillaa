@@ -64,6 +64,9 @@ export const ui = {
       chapter: 'Capítulo',
       updated: 'Último cambio',
       back: 'Todos los proyectos',
+      gallery: 'Imágenes del proyecto',
+      prev: 'Imagen anterior',
+      next: 'Imagen siguiente',
     },
     journey: {
       title: 'Trayectoria · Aitor Pérez',
@@ -126,6 +129,9 @@ export const ui = {
       chapter: 'Chapter',
       updated: 'Last change',
       back: 'All projects',
+      gallery: 'Project images',
+      prev: 'Previous image',
+      next: 'Next image',
     },
     journey: {
       title: 'Journey · Aitor Pérez',

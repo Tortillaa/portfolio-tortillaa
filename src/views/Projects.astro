@@ -28,7 +28,7 @@ const projects = await getProjects();
       {projects.map((project, i) => <ProjectTile project={project} lang={lang} index={i} />)}
     </div>
     <p class="t-body muted more-note">
-      {t.more} <a class="link" href={profile.links.github.url}>{t.github} ↗</a>
+      {t.more} <a class="link" href={profile.links.github.url} target="_blank" rel="noopener noreferrer">{t.github} ↗</a>
     </p>
   </section>
 </Base>

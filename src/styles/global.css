@@ -4,8 +4,8 @@
    Espacio  4 · 8 · 16 · 24 · 32 · 48 · 64 · 96 · 128
    Rejilla  12 columnas · separación 24 · margen 48 (16 en móvil) · máx. 1440
    Color    tinta #111 · secundario #6B6B6B · línea #E5E5E5 · superficie #F4F4F4
-            rojo #D91E18 solo para lo que está en directo
-   Reglas   mayúsculas solo en etiquetas · → dentro de la web, ↗ fuera ·
+            rojo #D91E18 solo para lo que está en directo (el punto AHORA)
+   Reglas   mayúsculas solo en etiquetas · → dentro de la web, ↗ fuera (pestaña nueva) ·
             los botones no llevan flecha · todo recto salvo los puntos
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -694,11 +694,14 @@ ol {
 .tile:hover .cover {
   background: var(--surface-2);
 }
-.tile .glyph {
-  transform: scale(var(--g, 1.5));
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
 }
-.tile:hover .glyph {
-  transform: scale(calc(var(--g, 1.5) * 1.06));
+.tile:hover .cover-img {
+  transform: scale(1.03);
 }
 .tile-body {
   display: flex;
@@ -735,183 +738,63 @@ ol {
   width: 204px;
   gap: 8px;
 }
-.tile-mini .glyph {
-  --g: 0.7;
-}
 .tile-mini-name {
   font-size: 14px;
   font-weight: 500;
 }
 
-/* ═════════════ Portadas (glifos animados) ═════════════ */
-.glyph {
-  position: relative;
-  transition: transform 0.5s var(--ease);
-}
-
-/* prz-factory: una tarjeta recorre spec → build → review → merge */
-.kanban {
-  --cw: 34px;
-  --ch: 22px;
-  --gx: 8px;
-  --gy: 6px;
-  --dx: calc(var(--cw) + var(--gx));
-  --dy: calc(var(--ch) + var(--gy));
-  width: calc(var(--cw) * 4 + var(--gx) * 3);
-  height: calc(var(--dy) * 3 + var(--ch));
-}
-.kanban.lg {
-  --cw: 64px;
-  --ch: 40px;
-  --gx: 14px;
-  --gy: 10px;
-}
-.kanban .cols {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--gx);
-}
-.kanban .col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gy);
-}
-.kanban .card,
-.kanban .slot,
-.kanban .mover {
-  width: var(--cw);
-  height: var(--ch);
-}
-.kanban .card {
-  background: var(--ink);
-}
-.kanban .slot {
-  border: 1px dashed var(--ink);
-}
-.kanban .mover {
-  position: absolute;
-  left: 0;
-  top: 0;
-  background: var(--live);
-  animation: flow 6s cubic-bezier(0.7, 0, 0.3, 1) infinite;
-}
-@keyframes flow {
-  0% {
-    transform: translate(0, calc(var(--dy) * 3));
-    opacity: 0;
-  }
-  8% {
-    transform: translate(0, calc(var(--dy) * 3));
-    opacity: 1;
-  }
-  22%,
-  30% {
-    transform: translate(var(--dx), calc(var(--dy) * 2));
-  }
-  47%,
-  55% {
-    transform: translate(calc(var(--dx) * 2), var(--dy));
-  }
-  72%,
-  90% {
-    transform: translate(calc(var(--dx) * 3), 0);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(calc(var(--dx) * 3), 0);
-    opacity: 0;
-  }
-}
-
-/* portfolio: la celda llena salta por la rejilla */
-.cells {
-  --c: 28px;
-  --gap: 6px;
-  --s: calc(var(--c) + var(--gap));
-  width: calc(var(--c) * 3 + var(--gap) * 2);
-}
-.cells.lg {
-  --c: 52px;
-  --gap: 10px;
-}
-.cells .board {
-  display: grid;
-  grid-template-columns: repeat(3, var(--c));
-  gap: var(--gap);
-}
-.cells .cell {
-  height: var(--c);
-  border: 1px solid var(--ink);
-}
-.cells .mover {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--c);
-  height: var(--c);
-  background: var(--live);
-  animation: hop 8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
-}
-@keyframes hop {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  12.5% {
-    transform: translate(var(--s), 0);
-  }
-  25% {
-    transform: translate(calc(var(--s) * 2), 0);
-  }
-  37.5% {
-    transform: translate(calc(var(--s) * 2), var(--s));
-  }
-  50% {
-    transform: translate(calc(var(--s) * 2), calc(var(--s) * 2));
-  }
-  62.5% {
-    transform: translate(var(--s), calc(var(--s) * 2));
-  }
-  75% {
-    transform: translate(0, calc(var(--s) * 2));
-  }
-  87.5% {
-    transform: translate(0, var(--s));
-  }
-}
-
-/* Portada genérica para repos nuevos: líneas de código, una en rojo */
-.bars {
-  --u: 1;
-  display: flex;
-  flex-direction: column;
-  gap: calc(8px * var(--u));
-  width: calc(110px * var(--u));
-}
-.bars.lg {
-  --u: 1.8;
-}
-.bars .bar {
-  height: calc(10px * var(--u));
-  background: var(--ink);
-}
-.bars .bar:nth-child(1) {
-  width: 100%;
-}
-.bars .bar:nth-child(2) {
-  width: 62%;
-  margin-left: 14%;
-}
-.bars .bar:nth-child(3) {
-  width: 78%;
-  margin-left: 14%;
-  background: var(--live);
-}
-.bars .bar:nth-child(4) {
-  width: 44%;
-}
-
 /* ═════════════ Ficha de proyecto ═════════════ */
+/* Diapositivas de la ficha */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.gallery-track {
+  justify-content: flex-start;
+  align-items: stretch;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+.gallery-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.gallery-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.gallery-btns {
+  display: flex;
+  gap: 8px;
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.icon-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .project {
   padding-top: 32px;
   padding-bottom: 96px;
@@ -1178,12 +1061,6 @@ ol {
 
   .tiles {
     row-gap: 48px;
-  }
-  .tile .glyph {
-    --g: 1;
-  }
-  .tile-mini .glyph {
-    --g: 0.7;
   }
   .kv-skill {
     flex-direction: column;

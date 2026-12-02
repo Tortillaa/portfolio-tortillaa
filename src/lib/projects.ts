@@ -65,7 +65,6 @@ export function getProjects(): Promise<Project[]> {
         slug: r.name.toLowerCase(),
         repo: r.name,
         tags: [],
-        glyph: 'lines',
         stack: r.language ?? '',
         summary: { es: r.description ?? '', en: r.description ?? '' },
         description: { es: r.description ?? '', en: r.description ?? '' },

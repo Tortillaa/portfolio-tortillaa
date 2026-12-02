@@ -39,7 +39,7 @@ export const skills: { label: Localized; items: string | Localized }[] = [
     items: { es: 'Windows · Linux · Redes locales · Hardware', en: 'Windows · Linux · Local networks · Hardware' },
   },
   { label: { es: 'Herramientas de IA', en: 'AI tools' }, items: 'Claude Code · Cursor · Windsurf · GrokBot · Orca ADE' },
-  { label: { es: 'Intereses', en: 'Interests' }, items: { es: 'IA · Automatización · Ciberseguridad', en: 'AI · Automation · Cybersecurity' } },
+  { label: { es: 'Intereses', en: 'Interests' }, items: { es: 'IA · Big Data · Automatización · Ciberseguridad', en: 'AI · Big Data · Automation · Cybersecurity' } },
 ];
 
 export const spokenLanguages: { name: Localized; level: Localized }[] = [

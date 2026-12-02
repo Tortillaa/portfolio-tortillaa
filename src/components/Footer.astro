@@ -8,8 +8,8 @@ const year = new Date().getFullYear();
   <div class="wrap footer-inner">
     <span class="copy">© {year} {profile.name} · {profile.city}</span>
     <nav aria-label="Social">
-      <a class="nav-a" href={profile.links.linkedin.url}>{profile.links.linkedin.label} ↗</a>
-      <a class="nav-a" href={profile.links.github.url}>{profile.links.github.label} ↗</a>
+      <a class="nav-a" href={profile.links.linkedin.url} target="_blank" rel="noopener noreferrer">{profile.links.linkedin.label} ↗</a>
+      <a class="nav-a" href={profile.links.github.url} target="_blank" rel="noopener noreferrer">{profile.links.github.label} ↗</a>
     </nav>
   </div>
 </footer>

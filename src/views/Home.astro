@@ -87,7 +87,7 @@ const featured = projects.filter((p) => p.featured);
           <p class="t-lead cta-text">{t.ctaText}</p>
         </div>
         <div class="s4 actions cta-actions m-col">
-          <a class="btn btn-primary" href={profile.links.linkedin.url}>{t.ctaLinkedin}</a>
+          <a class="btn btn-primary" href={profile.links.linkedin.url} target="_blank" rel="noopener noreferrer">{t.ctaLinkedin}</a>
           <a class="btn btn-secondary" href={pageUrl(lang, 'contact')}>{t.ctaMore}</a>
         </div>
       </div>

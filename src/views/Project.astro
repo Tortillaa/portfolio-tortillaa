@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
+import Gallery from '../components/Gallery.astro';
 import { getProjects, type Project } from '../lib/projects';
 import { chapters, tagLabels } from '../data/chapters';
 import { other, pageUrl, projectUrl, ui, type Lang } from '../lib/i18n';
@@ -33,9 +33,7 @@ const updated = project.pushedAt
 
     <div class="g12 md-stack project-grid">
       <div class="s7 rise">
-        <div class="cover project-cover" style={`view-transition-name: cover-${project.slug}`}>
-          <Cover glyph={project.glyph} large />
-        </div>
+        <Gallery project={project} lang={lang} />
       </div>
 
       <div class="s5 project-info rise" style="animation-delay: 0.1s">
@@ -76,7 +74,7 @@ const updated = project.pushedAt
           }
         </dl>
 
-        <a class="btn btn-primary" href={project.url}>{t.repo}</a>
+        <a class="btn btn-primary" href={project.url} target="_blank" rel="noopener noreferrer">{t.repo}</a>
 
         {
           project.why && (

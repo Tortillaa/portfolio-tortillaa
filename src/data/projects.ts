@@ -1,7 +1,14 @@
 import type { Localized } from '../lib/i18n';
 import type { Tag } from './chapters';
 
-export type Glyph = 'kanban' | 'grid' | 'lines';
+/** Portada de los proyectos que aún no tienen capturas. */
+export const defaultCover = '/images/projects/default.svg';
+
+/** Una captura del proyecto: ruta dentro de `public/` y texto alternativo en los dos idiomas. */
+export interface ProjectImage {
+  src: string;
+  alt: Localized;
+}
 
 export interface ProjectMeta {
   slug: string;
@@ -10,7 +17,12 @@ export interface ProjectMeta {
   tags: Tag[];
   /** Número del capítulo de la trayectoria al que pertenece. */
   chapter?: string;
-  glyph: Glyph;
+  /**
+   * Capturas del proyecto (4:3), en `public/images/projects/<slug>/`.
+   * La primera es la portada de la rejilla; en la ficha se ven todas en diapositivas.
+   * Sin capturas se usa `defaultCover`.
+   */
+  images?: ProjectImage[];
   stack: string;
   /** Una línea para la casilla de la rejilla. */
   summary: Localized;
@@ -29,7 +41,6 @@ export const projectMeta: ProjectMeta[] = [
     repo: 'prz-factory',
     tags: ['ia', 'desarrollo'],
     chapter: '04',
-    glyph: 'kanban',
     stack: 'Node.js ≥22 · ESM · 0 deps',
     summary: {
       es: 'Fábrica de software para agentes de código: tablero kanban local, agentes de un solo rol y merge gate.',
@@ -51,15 +62,14 @@ export const projectMeta: ProjectMeta[] = [
     repo: 'portfolio-tortillaa',
     tags: ['desarrollo'],
     chapter: '02',
-    glyph: 'grid',
     stack: 'Astro · GitHub Pages',
     summary: {
       es: 'Esta web: diseñada desde cero, construida con Astro y publicada en GitHub Pages.',
       en: 'This site: designed from scratch, built with Astro and published on GitHub Pages.',
     },
     description: {
-      es: 'Esta misma web: Astro sin framework en el cliente, animaciones en CSS, en español e inglés, y publicada en GitHub Pages.',
-      en: 'This very site: Astro with no client-side framework, CSS animations, in Spanish and English, published on GitHub Pages.',
+      es: 'Esta misma web: Astro sin framework en el cliente, en español e inglés, y publicada en GitHub Pages.',
+      en: 'This very site: Astro with no client-side framework, in Spanish and English, published on GitHub Pages.',
     },
     facts: [
       { label: { es: 'Stack', en: 'Stack' }, value: 'Astro · CSS' },
