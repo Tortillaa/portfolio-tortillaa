@@ -1,6 +1,6 @@
 <p><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/header-dark.svg"><img src=".github/assets/header-light.svg" width="100%" alt="Aitor Pérez — Portfolio · Astro · GitHub Pages"></picture></p>
 
-**[tortillaa.github.io/portfolio-tortillaa](https://tortillaa.github.io/portfolio-tortillaa/)**
+**[tortillaa.github.io](https://tortillaa.github.io/)**
 
 Portfolio de Aitor Pérez, Data Engineer y AI Engineer en Barcelona. Los protagonistas son los repos públicos de GitHub; la trayectoria se cuenta aparte, en dos líneas de tiempo: estudios y profesional. En español e inglés.
 
@@ -16,7 +16,7 @@ Requiere **Node.js 22.23.4 o superior** (lo exige Astro 7.4). El `.nvmrc` fija l
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/portfolio-tortillaa/
+npm run dev      # http://localhost:4321/
 npm run check    # tipos y plantillas
 npm run build    # genera dist/
 ```

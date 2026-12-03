@@ -1,11 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// PENDIENTE: cuando el repo se renombre a `tortillaa.github.io`,
-// cambiar `base` a '/' (la web pasará a servirse desde la raíz).
 export default defineConfig({
   site: 'https://tortillaa.github.io',
-  base: '/portfolio-tortillaa',
+  base: '/',
   trailingSlash: 'always',
   build: {
     // El CSS va dentro de cada HTML. GitHub Pages cachea el HTML 10 minutos y cada despliegue
