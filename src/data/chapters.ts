@@ -21,8 +21,6 @@ export interface Stage {
   place: Localized;
   text: Localized;
   bullets?: Localized[];
-  /** Slugs de los proyectos que salieron de esta etapa. */
-  projects?: string[];
   /** Etapa actual: se marca como «Presente». */
   present?: boolean;
 }
@@ -79,7 +77,6 @@ export const stages: Stage[] = [
       es: 'Estudié Desarrollo de Aplicaciones Multiplataforma con React y Java. Eso me dio una base lógica sólida sobre cómo se construye software.',
       en: 'I studied Cross-platform App Development with React and Java, which gave me a solid, logical grounding in how software is built.',
     },
-    projects: ['portfolio-tortillaa'],
   },
   {
     id: 'practicas',
@@ -105,7 +102,6 @@ export const stages: Stage[] = [
       es: 'Matemáticas aplicadas al Big Data para entender cómo funcionan sus algoritmos, redes neuronales y una exploración de los modelos de IA actuales. El objetivo: conocer a fondo las herramientas que ofrecen los distintos proveedores de IA, porque en estas tecnologías siempre hay que estar a la última.',
       en: 'Mathematics applied to Big Data to understand how its algorithms work, neural networks and a hands-on look at today’s AI models. The goal: knowing the tools offered by the different AI providers inside out, because with these technologies you always have to stay on the cutting edge.',
     },
-    projects: ['prz-factory'],
     present: true,
   },
   {

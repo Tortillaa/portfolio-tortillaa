@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { stageById, timeline, type Stage } from '../data/chapters';
+import { stageById, timeline } from '../data/chapters';
 import { interests } from '../data/profile';
-import { getProjects } from '../lib/projects';
-import { other, pageUrl, projectUrl, ui, type Lang } from '../lib/i18n';
+import { other, pageUrl, ui, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -11,8 +10,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].journey;
-const projects = await getProjects();
-const bySlug = new Map(projects.map((p) => [p.slug, p]));
 const trackName = { studies: t.studies, work: t.work };
 
 // Cada línea: fila de su primera y su última etapa.
@@ -31,8 +28,6 @@ const rows = timeline.map((row, i) =>
     return { stage, gap, end };
   }),
 );
-
-const repos = (stage: Stage) => (stage.projects ?? []).map((slug) => bySlug.get(slug)).filter((p) => p !== undefined);
 ---
 
 <Base lang={lang} page="journey" title={t.title} alt={pageUrl(other(lang), 'journey')}>
@@ -84,11 +79,6 @@ const repos = (stage: Stage) => (stage.projects ?? []).map((slug) => bySlug.get(
                         ))}
                       </ul>
                     )}
-                    {repos(stage).map((p) => (
-                      <a class="link t-small tl-repo" href={projectUrl(lang, p.slug)}>
-                        {p.repo} →
-                      </a>
-                    ))}
                   </div>
                 </article>
               ) : (

@@ -2,7 +2,7 @@
 
 **[tortillaa.github.io/portfolio-tortillaa](https://tortillaa.github.io/portfolio-tortillaa/)**
 
-Portfolio de Aitor Pérez, Data Engineer y AI Engineer en Barcelona. Los protagonistas son los repos públicos de GitHub; la trayectoria se cuenta en dos líneas de tiempo, estudios y profesional, cuyas etapas enlazan a ellos. En español e inglés.
+Portfolio de Aitor Pérez, Data Engineer y AI Engineer en Barcelona. Los protagonistas son los repos públicos de GitHub; la trayectoria se cuenta aparte, en dos líneas de tiempo: estudios y profesional. En español e inglés.
 
 ## Stack
 
