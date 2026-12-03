@@ -1,4 +1,4 @@
-# Tortillaa · Portfolio
+<p><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/header-dark.svg"><img src=".github/assets/header-light.svg" width="100%" alt="Aitor Pérez — Portfolio · Astro · GitHub Pages"></picture></p>
 
 **[tortillaa.github.io/portfolio-tortillaa](https://tortillaa.github.io/portfolio-tortillaa/)**
 
