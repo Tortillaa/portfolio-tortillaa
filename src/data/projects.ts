@@ -58,7 +58,7 @@ export const projectMeta: ProjectMeta[] = [
     featured: true,
   },
   {
-    slug: 'portfolio-tortillaa',
+    slug: 'tortillaa-github-io',
     repo: 'tortillaa.github.io',
     tags: ['desarrollo'],
     stage: 'desarrollo',

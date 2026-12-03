@@ -5,6 +5,11 @@ export default defineConfig({
   site: 'https://tortillaa.github.io',
   base: '/',
   trailingSlash: 'always',
+  // La ficha de esta web se llamaba igual que el repo antiguo: los enlaces viejos siguen funcionando.
+  redirects: {
+    '/proyectos/portfolio-tortillaa/': '/proyectos/tortillaa-github-io/',
+    '/en/projects/portfolio-tortillaa/': '/en/projects/tortillaa-github-io/',
+  },
   build: {
     // El CSS va dentro de cada HTML. GitHub Pages cachea el HTML 10 minutos y cada despliegue
     // borra los assets anteriores: con el CSS en un archivo aparte, un HTML cacheado pedía un
