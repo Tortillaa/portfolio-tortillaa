@@ -32,5 +32,3 @@ npm run build    # genera dist/
 | Colores, tipografía, animaciones, móvil | `src/styles/global.css` |
 
 Un repo público con el topic `portfolio` aparece solo en la web en el siguiente build, aunque no esté en `projects.ts`.
-
-El contenido de la web anterior está guardado en [`docs/content-snapshot/`](docs/content-snapshot/).
