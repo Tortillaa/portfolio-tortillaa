@@ -12,6 +12,8 @@ Portfolio de Aitor Pérez, Data Engineer y AI Engineer en Barcelona. Los protago
 
 ## Desarrollo
 
+Requiere **Node.js 22.23.4 o superior** (lo exige Astro 7.4). El `.nvmrc` fija la línea 22: `nvm use`.
+
 ```bash
 npm install
 npm run dev      # http://localhost:4321/portfolio-tortillaa/
