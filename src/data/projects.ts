@@ -43,12 +43,12 @@ export const projectMeta: ProjectMeta[] = [
     stage: 'master',
     stack: 'Node.js ≥22 · ESM · 0 deps',
     summary: {
-      es: 'Fábrica de software para agentes de código: tablero kanban local, agentes de un solo rol y merge gate.',
-      en: 'A software factory for coding agents: a local kanban board, single-role agents and a merge gate.',
+      es: 'Meta-harness de uso personal para agentes de código, con un tablero kanban local sobre el que trabajan los agentes.',
+      en: 'A personal meta-harness for coding agents, built around a local kanban board the agents work on.',
     },
     description: {
-      es: 'Fábrica de software para agentes de código, con tablero kanban local, agentes de un solo rol (spec, build, review, merge) y merge gate. Corre en Orca, con Claude Code y Grok.',
-      en: 'A software factory for coding agents: a local kanban board, single-role agents (spec, build, review, merge) and a merge gate. Runs in Orca, with Claude Code and Grok.',
+      es: 'Meta-harness de uso personal para agentes de código. Gira en torno a un tablero kanban local sobre el que trabajan los agentes, cada uno con un solo rol (spec, build, review, merge), y un merge gate que decide qué llega a main. Corre en Orca, con Claude Code y Grok.',
+      en: 'A meta-harness for coding agents, for personal use. It is built around a local kanban board the agents work on, each with a single role (spec, build, review, merge), and a merge gate that decides what reaches main. Runs in Orca, with Claude Code and Grok.',
     },
     facts: [
       { label: { es: 'Stack', en: 'Stack' }, value: 'Node.js ≥22 · ESM' },
