@@ -880,11 +880,6 @@ ol {
   flex-direction: column;
   gap: 4px;
 }
-.tl-repo {
-  align-self: flex-start;
-  margin-top: 8px;
-}
-
 /* Intereses: fuera de la línea de tiempo, en su propio bloque */
 .int-grid {
   list-style: none;
