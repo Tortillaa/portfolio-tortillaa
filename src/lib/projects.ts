@@ -1,0 +1,83 @@
+import { projectMeta, type ProjectMeta } from '../data/projects';
+
+const USER = 'Tortillaa';
+const TOPIC = 'portfolio';
+
+interface Repo {
+  name: string;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  topics?: string[];
+  pushed_at: string;
+  fork: boolean;
+  archived: boolean;
+}
+
+export interface Project extends ProjectMeta {
+  url: string;
+  pushedAt?: string;
+}
+
+// Los repos se leen de GitHub una vez por build. Sin red o con el límite de la API agotado,
+// la web se construye igual con los datos locales.
+let reposPromise: Promise<Repo[]> | undefined;
+
+function fetchRepos(): Promise<Repo[]> {
+  reposPromise ??= (async () => {
+    // En GitHub Actions hay un token que evita el límite de peticiones anónimas.
+    const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env;
+    const token = env?.GITHUB_TOKEN;
+    try {
+      const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'portfolio-build',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      });
+      if (!res.ok) throw new Error(`GitHub respondió ${res.status}`);
+      return (await res.json()) as Repo[];
+    } catch (error) {
+      console.warn(`[projects] No se pudieron leer los repos de GitHub (${(error as Error).message}); uso solo los datos locales.`);
+      return [];
+    }
+  })();
+  return reposPromise;
+}
+
+let projectsPromise: Promise<Project[]> | undefined;
+
+export function getProjects(): Promise<Project[]> {
+  projectsPromise ??= (async () => {
+    const repos = await fetchRepos();
+    const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
+
+    const local: Project[] = projectMeta.map((meta) => {
+      const repo = byName.get(meta.repo.toLowerCase());
+      return { ...meta, url: repo?.html_url ?? `https://github.com/${USER}/${meta.repo}`, pushedAt: repo?.pushed_at };
+    });
+
+    const known = new Set(projectMeta.map((p) => p.repo.toLowerCase()));
+    const discovered: Project[] = repos
+      .filter((r) => !r.fork && !r.archived && r.topics?.includes(TOPIC) && !known.has(r.name.toLowerCase()))
+      .map((r) => ({
+        slug: r.name.toLowerCase(),
+        repo: r.name,
+        tags: [],
+        stack: r.language ?? '',
+        summary: { es: r.description ?? '', en: r.description ?? '' },
+        description: { es: r.description ?? '', en: r.description ?? '' },
+        facts: r.language ? [{ label: { es: 'Lenguaje', en: 'Language' }, value: r.language }] : [],
+        url: r.html_url,
+        pushedAt: r.pushed_at,
+      }));
+
+    return [...local, ...discovered];
+  })();
+  return projectsPromise;
+}
+
+export async function getProject(slug: string) {
+  return (await getProjects()).find((p) => p.slug === slug);
+}

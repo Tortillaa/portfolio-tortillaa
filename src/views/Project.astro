@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import { getProjects, type Project } from '../lib/projects';
+import { stageById, tagLabels } from '../data/chapters';
+import { other, pageUrl, projectUrl, ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = ui[lang].project;
+const projects = await getProjects();
+const index = projects.findIndex((p) => p.slug === project.slug);
+const stage = project.stage ? stageById(project.stage) : undefined;
+const area = project.tags.map((tag) => tagLabels[tag][lang]).join(' · ');
+const updated = project.pushedAt
+  ? new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { month: 'short', year: 'numeric' }).format(new Date(project.pushedAt))
+  : undefined;
+---
+
+<Base
+  lang={lang}
+  page="projects"
+  title={`${project.repo} · Aitor Pérez`}
+  description={project.description[lang]}
+  alt={projectUrl(other(lang), project.slug)}
+>
+  <div class="wrap project">
+    <a class="link t-small link-tap" href={pageUrl(lang, 'projects')}>← {t.back}</a>
+
+    <div class="g12 md-stack project-grid">
+      <div class="s7 rise">
+        <Gallery project={project} lang={lang} />
+      </div>
+
+      <div class="s5 project-info rise" style="animation-delay: 0.1s">
+        <div class="project-head">
+          <span class="label">{t.eyebrow} {String(index + 1).padStart(2, '0')}{area && ` · ${area}`}</span>
+          <h1 class="t-h1">{project.repo}</h1>
+          <p class="t-body">{project.description[lang]}</p>
+        </div>
+
+        <dl class="kv">
+          {
+            project.facts.map((f) => (
+              <div class="kv-row kv-pair">
+                <dt class="t-small muted">{f.label[lang]}</dt>
+                <dd class="mono">{f.value}</dd>
+              </div>
+            ))
+          }
+          {
+            updated && (
+              <div class="kv-row kv-pair">
+                <dt class="t-small muted">{t.updated}</dt>
+                <dd class="mono">{updated}</dd>
+              </div>
+            )
+          }
+          {
+            stage && (
+              <div class="kv-row kv-pair">
+                <dt class="t-small muted">{t.stage}</dt>
+                <dd>
+                  <a class="link t-small" href={`${pageUrl(lang, 'journey')}#etapa-${stage.id}`}>
+                    {stage.title[lang]} →
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+
+        <a class="btn btn-primary" href={project.url} target="_blank" rel="noopener noreferrer">{t.repo}</a>
+
+        {
+          project.why && (
+            <div class="why">
+              <h2 class="t-h3">{t.why}</h2>
+              <p class="t-body muted">{project.why[lang]}</p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</Base>

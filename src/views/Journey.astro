@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { stageById, timeline, type Stage } from '../data/chapters';
+import { interests } from '../data/profile';
+import { getProjects } from '../lib/projects';
+import { other, pageUrl, projectUrl, ui, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].journey;
+const projects = await getProjects();
+const bySlug = new Map(projects.map((p) => [p.slug, p]));
+const trackName = { studies: t.studies, work: t.work };
+
+// Cada línea: fila de su primera y su última etapa.
+const sides = [0, 1] as const;
+const first = sides.map((s) => timeline.findIndex((row) => row[s]));
+const last = sides.map((s) => timeline.reduce((k, row, i) => (row[s] ? i : k), -1));
+
+const rows = timeline.map((row, i) =>
+  sides.map((s) => {
+    const stage = row[s] ? stageById(row[s]!) : undefined;
+    // Hueco antes de la primera etapa: línea discontinua; después de la última: sin línea.
+    const gap = i < first[s] ? 'is-pre' : i > last[s] ? 'is-post' : '';
+    // La línea se corta en la última etapa. La de estudios solo en escritorio:
+    // en móvil las dos líneas se funden y tras ella aún viene la profesional.
+    const end = i === last[s] ? (s === 0 ? 'is-last-d' : 'is-last') : '';
+    return { stage, gap, end };
+  }),
+);
+
+const repos = (stage: Stage) => (stage.projects ?? []).map((slug) => bySlug.get(slug)).filter((p) => p !== undefined);
+---
+
+<Base lang={lang} page="journey" title={t.title} alt={pageUrl(other(lang), 'journey')}>
+  <header class="wrap page-head">
+    <div class="page-head-copy rise">
+      <span class="label">{t.eyebrow}</span>
+      <h1 class="t-h1">{t.heading}</h1>
+      <p class="t-lead muted">{t.lead}</p>
+    </div>
+  </header>
+
+  <section class="wrap section" aria-labelledby="tl-title">
+    <h2 class="sr-only" id="tl-title">{t.both}</h2>
+    <div class="g12 tl-tracks m-hide" aria-hidden="true">
+      <div class="s6 tl-track">
+        <span class="t-h2">{t.studies}</span>
+        <span class="t-small muted">{t.studiesSub}</span>
+      </div>
+      <div class="s6 tl-track">
+        <span class="t-h2">{t.work}</span>
+        <span class="t-small muted">{t.workSub}</span>
+      </div>
+    </div>
+    <div class="tl-tracks tl-tracks-m m-only" aria-hidden="true">
+      <span class="t-h2">{t.both}</span>
+    </div>
+
+    <ol class="tl-rows">
+      {
+        rows.map((cells) => (
+          <li class="g12 tl-row">
+            {cells.map(({ stage, gap, end }) =>
+              stage ? (
+                <article class={`s6 tl-ev ${end}`} id={`etapa-${stage.id}`}>
+                  <span class:list={['tl-node', { 'is-now': stage.present }]} aria-hidden="true" />
+                  <div class="tl-content">
+                    <div class="tl-head">
+                      <span class="label m-only">{trackName[stage.track]}</span>
+                      <span class="label">{stage.period[lang]}</span>
+                      {stage.present && <span class="label present">{t.present}</span>}
+                    </div>
+                    <h3 class="t-h3">{stage.title[lang]}</h3>
+                    <span class="t-small muted">{stage.place[lang]}</span>
+                    <p class="t-body">{stage.text[lang]}</p>
+                    {stage.bullets && (
+                      <ul class="t-body tl-bullets">
+                        {stage.bullets.map((b) => (
+                          <li>{b[lang]}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {repos(stage).map((p) => (
+                      <a class="link t-small tl-repo" href={projectUrl(lang, p.slug)}>
+                        {p.repo} →
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ) : (
+                <div class={`s6 tl-ev tl-gap m-hide ${gap}`} aria-hidden="true" />
+              ),
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="int-title">
+    <div class="sec-head">
+      <h2 class="t-h2" id="int-title">{t.interests}</h2>
+      <span class="t-small muted">{t.interestsSub}</span>
+    </div>
+    <ul class="int-grid">
+      {
+        interests.map((name, i) => (
+          <li class="int-item">
+            <span class="mono-s muted">{String(i + 1).padStart(2, '0')}</span>
+            <span class="t-h3">{name[lang]}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

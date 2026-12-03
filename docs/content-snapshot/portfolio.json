@@ -1,0 +1,145 @@
+{
+  "$comment": "Snapshot del contenido del portfolio antes del rediseño (2026-12-01). Fuente: src/data/profile.js, src/components/* e index.html de la rama main (77795cb).",
+  "meta": {
+    "siteTitle": "Aitor Pérez — Portfolio",
+    "lang": "es",
+    "url": "https://tortillaa.github.io/portfolio-tortillaa/",
+    "repo": "https://github.com/Tortillaa/portfolio-tortillaa",
+    "basePath": "/portfolio-tortillaa/",
+    "favicon": "assets/logo.png"
+  },
+  "profile": {
+    "name": "Aitor Pérez",
+    "alias": "Tortillaa",
+    "location": "Barcelona",
+    "avatar": "assets/avatar.jpg",
+    "headline": "Desarrollador de aplicaciones multiplataforma y data analyst en Barcelona. Uniendo software y análisis de datos para crear tecnología útil."
+  },
+  "about": {
+    "intro": "Me llamo Aitor, soy programador y analista de datos, y vivo en Barcelona. Desde pequeño tenía claro a qué me quería dedicar: empecé con juegos en Scratch y fui escalando, por eso me gusta estar al día con las tecnologías.",
+    "trajectory": {
+      "label": "Mi trayectoria",
+      "steps": [
+        {
+          "id": "desarrollo",
+          "label": "Desarrollo",
+          "text": "Estudié Desarrollo de Aplicaciones Multiplataforma con React y Java. Eso me dio una base lógica sólida sobre cómo se construye software."
+        },
+        {
+          "id": "datos",
+          "label": "Datos",
+          "text": "En las prácticas me pasé al análisis de datos. Ahora diseño procesos ETL que convierten datos en bruto en ideas claras para tomar decisiones."
+        }
+      ]
+    }
+  },
+  "experience": [
+    {
+      "id": "foxize",
+      "role": "Data analyst intern",
+      "company": "Foxize",
+      "contract": "Contrato de prácticas",
+      "start": "2026-01",
+      "end": null,
+      "periodLabel": "Ene. 2026 – actualidad",
+      "location": "Barcelona",
+      "workMode": "Híbrido",
+      "highlights": [
+        "Diseño y ejecución de procesos ETL con Python y SQL",
+        "Optimización de flujos poco eficientes hacia pipelines ETL reutilizables",
+        "Bases técnicas para procesos de datos escalables y mantenibles"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "master-ia-bigdata",
+      "title": "Máster FP en Inteligencia Artificial y Big Data",
+      "institution": "Monlau Formación Profesional",
+      "start": "2026-09",
+      "end": null,
+      "periodLabel": "sept 2026 – actualidad (en curso)",
+      "status": "en curso"
+    },
+    {
+      "id": "dam",
+      "title": "Grado superior: Desarrollo de Aplicaciones Multiplataforma",
+      "institution": "Escola del Treball",
+      "start": "2024-09",
+      "end": "2026-06",
+      "periodLabel": "sept 2024 – jun 2026",
+      "status": "completado"
+    },
+    {
+      "id": "smr",
+      "title": "Grado medio: Sistemas Microinformáticos y Redes",
+      "institution": "Torre de Malla",
+      "start": null,
+      "end": null,
+      "periodLabel": null,
+      "status": "completado"
+    },
+    {
+      "id": "oracle-alura",
+      "type": "certificación",
+      "title": "Certificación Oracle + Alura (62 h)",
+      "institution": "Oracle + Alura",
+      "topics": ["JavaScript", "HTML & CSS", "UI Design"],
+      "hours": 62
+    }
+  ],
+  "skills": [
+    { "id": "lenguajes", "label": "Lenguajes", "items": ["Java", "JavaScript", "Python", "HTML5", "CSS3", "XML", "SQL"] },
+    { "id": "backend-tools", "label": "Backend / tools", "items": ["Node.js", "Docker", "Git", "GitHub", "GitLab"] },
+    { "id": "frontend", "label": "Frontend", "items": ["React"] },
+    { "id": "sistemas", "label": "Sistemas", "items": ["Windows", "Linux", "Redes locales", "Hardware"] },
+    { "id": "datos", "label": "Datos", "items": ["ETL", "Python", "SQL"] },
+    { "id": "herramientas-ia", "label": "Herramientas IA", "items": ["Cursor", "GrokBot", "Windsurf"] }
+  ],
+  "languages": [
+    { "language": "Español", "level": "Nativo" },
+    { "language": "Catalán", "level": "Nativo" },
+    { "language": "Inglés", "level": "First Certificate" }
+  ],
+  "interests": ["IA", "Ciberseguridad"],
+  "projects": [
+    {
+      "id": "portfolio",
+      "title": "Portfolio web",
+      "description": "React + Vite + Three.js. Deploy en GitHub Pages.",
+      "stack": ["React", "Vite", "Three.js", "GitHub Pages"],
+      "href": "https://tortillaa.github.io/portfolio-tortillaa/",
+      "repo": "https://github.com/Tortillaa/portfolio-tortillaa",
+      "status": "publicado"
+    },
+    {
+      "id": "prz-factory",
+      "title": "prz-factory",
+      "description": "Fábrica de software para agentes de código, con tablero kanban local, agentes de un solo rol (spec, build, review, merge) y merge gate. Node.js (≥22), ESM, 0 dependencias, MIT. Corre en Orca, con Claude Code y Grok.",
+      "stack": ["Node.js ≥22", "ESM", "0 dependencias"],
+      "license": "MIT",
+      "href": "https://github.com/Tortillaa/prz-factory",
+      "repo": "https://github.com/Tortillaa/prz-factory",
+      "status": "publicado"
+    },
+    {
+      "id": "coming-soon",
+      "title": "Coming soon",
+      "description": "Nuevo proyecto en camino.",
+      "href": null,
+      "status": "placeholder"
+    }
+  ],
+  "contact": {
+    "cta": "¿Colaboramos?",
+    "primary": "linkedin",
+    "links": [
+      { "id": "linkedin", "label": "LinkedIn", "href": "https://www.linkedin.com/in/aitor-perez-2b070b2b1" },
+      { "id": "github", "label": "GitHub", "href": "https://github.com/Tortillaa" }
+    ]
+  },
+  "footer": {
+    "copyright": "© {year} Aitor Pérez",
+    "showContactLinks": true
+  }
+}

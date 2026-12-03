@@ -1,0 +1,57 @@
+import type { Localized } from '../lib/i18n';
+
+// Fuente única de los datos personales. Para actualizar la web, se edita este archivo.
+export const profile = {
+  name: 'Aitor Pérez',
+  nick: 'Tortillaa',
+  city: 'Barcelona',
+  avatar: '/images/avatar.jpg',
+  role: 'Data Engineer · AI Engineer',
+  intro: {
+    es: 'Uno software y análisis de datos para crear tecnología útil, desde Barcelona.',
+    en: 'I bridge software and data analysis to build useful technology, from Barcelona.',
+  } as Localized,
+  now: {
+    main: 'Data Engineer · Foxize',
+    /** La franja AHORA de arriba del inicio. */
+    line: {
+      es: 'Data Engineer en Foxize · Máster en IA y Big Data en Monlau',
+      en: 'Data Engineer at Foxize · Master’s in AI & Big Data at Monlau',
+    } as Localized,
+  },
+  openTo: {
+    es: 'Proyectos de automatización con IA y de datos, construidos con tecnologías nuevas.',
+    en: 'AI automation and data projects, built with new technologies.',
+  } as Localized,
+  links: {
+    linkedin: { label: 'LinkedIn', handle: 'in/aitor-perez-2b070b2b1', url: 'https://www.linkedin.com/in/aitor-perez-2b070b2b1' },
+    github: { label: 'GitHub', handle: '@Tortillaa', url: 'https://github.com/Tortillaa' },
+  },
+};
+
+/** Lo que sigo de cerca. Sale en «Conocimientos» del inicio y en su propio bloque de la trayectoria. */
+export const interests: Localized[] = [
+  { es: 'IA', en: 'AI' },
+  { es: 'Big Data', en: 'Big Data' },
+  { es: 'Automatización', en: 'Automation' },
+  { es: 'Ciberseguridad', en: 'Cybersecurity' },
+];
+
+export const skills: { label: Localized; items: string | Localized }[] = [
+  { label: { es: 'Lenguajes', en: 'Languages' }, items: 'Python · Java · JavaScript · TypeScript · SQL · HTML · CSS · XML' },
+  { label: { es: 'Datos', en: 'Data' }, items: 'ETL · Python · Pandas · SQL · MySQL · Parquet' },
+  { label: { es: 'Frontend y móvil', en: 'Frontend & mobile' }, items: 'React · React Native' },
+  { label: { es: 'Backend y herramientas', en: 'Backend & tools' }, items: 'Node.js · Docker · Git · GitHub · GitLab' },
+  {
+    label: { es: 'Sistemas', en: 'Systems' },
+    items: { es: 'Windows · Linux · Redes locales · Hardware', en: 'Windows · Linux · Local networks · Hardware' },
+  },
+  { label: { es: 'Herramientas de IA', en: 'AI tools' }, items: 'Claude Code · Cursor · Windsurf · GrokBot · Orca ADE' },
+  { label: { es: 'Intereses', en: 'Interests' }, items: { es: interests.map((i) => i.es).join(' · '), en: interests.map((i) => i.en).join(' · ') } },
+];
+
+export const spokenLanguages: { name: Localized; level: Localized }[] = [
+  { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
+  { name: { es: 'Catalán', en: 'Catalan' }, level: { es: 'Nativo', en: 'Native' } },
+  { name: { es: 'Inglés', en: 'English' }, level: { es: 'First Certificate', en: 'First Certificate' } },
+];
