@@ -1,9 +1,12 @@
 name: Deploy
 
 # Publica la web en GitHub Pages en cada push a main.
+# En los pull requests a main solo comprueba que compila (check + build), sin desplegar.
 # Requiere: Settings → Pages → Source = "GitHub Actions".
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -12,9 +15,11 @@ permissions:
   pages: write
   id-token: write
 
+# Un grupo por rama: un PR nunca cancela un despliegue de main.
+# En main no se cancela un despliegue a medias; en un PR, un push nuevo sustituye al anterior.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -31,11 +36,13 @@ jobs:
         env:
           # Lee los repos públicos de GitHub sin chocar con el límite de peticiones anónimas.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
