@@ -24,7 +24,7 @@ export const profile = {
     en: 'AI automation and data projects, built with new technologies.',
   } as Localized,
   links: {
-    linkedin: { label: 'LinkedIn', handle: 'in/aitor-perez-2b070b2b1', url: 'https://www.linkedin.com/in/aitor-perez-2b070b2b1' },
+    linkedin: { label: 'LinkedIn', handle: 'in/aitor-pérez-2b070b2b1', url: 'https://www.linkedin.com/in/aitor-p%C3%A9rez-2b070b2b1' },
     github: { label: 'GitHub', handle: '@Tortillaa', url: 'https://github.com/Tortillaa' },
   },
 };
