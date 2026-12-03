@@ -138,8 +138,7 @@ export const stages: Stage[] = [
 export const timeline: [studies: string | null, work: string | null][] = [
   ['origen', null],
   ['sistemas', 'auxiliar-tecnico'],
-  ['desarrollo', null],
-  [null, 'practicas'],
+  ['desarrollo', 'practicas'],
   ['master', 'data-engineer'],
 ];
 
