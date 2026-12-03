@@ -2,11 +2,11 @@
 
 **[tortillaa.github.io/portfolio-tortillaa](https://tortillaa.github.io/portfolio-tortillaa/)**
 
-Portfolio de Aitor Pérez, Data Engineer y AI Engineer en Barcelona. Los protagonistas son los repos públicos de GitHub; la trayectoria se cuenta por capítulos que enlazan a ellos. En español e inglés.
+Portfolio de Aitor Pérez, Data Engineer y AI Engineer en Barcelona. Los protagonistas son los repos públicos de GitHub; la trayectoria se cuenta en dos líneas de tiempo, estudios y profesional, cuyas etapas enlazan a ellos. En español e inglés.
 
 ## Stack
 
-- **Astro**: web estática, sin framework en el cliente (solo dos scripts pequeños: filtros y menú móvil).
+- **Astro**: web estática, sin framework en el cliente (solo dos scripts pequeños: la galería de imágenes de los proyectos y el menú móvil).
 - **CSS** propio: rejilla minimalista, animaciones con `@keyframes` y transiciones entre páginas con View Transitions. Respeta "reducir movimiento".
 - **GitHub Pages**, publicado con GitHub Actions en cada push a `main`.
 
@@ -26,7 +26,7 @@ npm run build    # genera dist/
 | Qué | Archivo |
 | --- | --- |
 | Rol, AHORA, skills, idiomas, enlaces | `src/data/profile.ts` |
-| Capítulos de la trayectoria | `src/data/chapters.ts` |
+| Etapas y cronología de la trayectoria | `src/data/chapters.ts` |
 | Proyectos con ficha propia | `src/data/projects.ts` |
 | Textos de la interfaz (ES / EN) | `src/lib/i18n.ts` |
 | Colores, tipografía, animaciones, móvil | `src/styles/global.css` |

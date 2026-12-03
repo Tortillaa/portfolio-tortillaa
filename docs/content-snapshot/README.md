@@ -1,6 +1,6 @@
 # Contenido del portfolio — snapshot pre-rediseño
 
-Copia de todo lo que mostraba la web antes del rediseño total (rama `main`, commit `77795cb`, 2026-12-01). Esta rama solo contiene este contenido: el código de la web sigue en `main`.
+Snapshot del contenido de la web anterior (rama `main`, commit `77795cb`, 2026-12-01), guardado como referencia.
 
 | Archivo | Qué es |
 | --- | --- |
