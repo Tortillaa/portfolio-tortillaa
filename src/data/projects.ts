@@ -78,4 +78,25 @@ export const projectMeta: ProjectMeta[] = [
     ],
     featured: true,
   },
+  {
+    slug: 'prz-skills',
+    repo: 'prz-skills',
+    tags: ['ia', 'desarrollo'],
+    stage: 'master',
+    stack: 'Agent Skills · Markdown',
+    summary: {
+      es: 'Colección personal de skills para agentes de código, encadenadas en un flujo que va de la idea a la revisión.',
+      en: 'A personal collection of skills for coding agents, chained into a workflow that goes from the idea to the review.',
+    },
+    description: {
+      es: 'Colección personal de skills para agentes en el formato abierto Agent Skills, así que funcionan en Cursor, Claude Code, Codex y otros. Las skills prz forman un flujo: initrepo fija la base del repo, y por cada funcionalidad grillme interroga la idea, plan la convierte en un plan, doc mantiene la documentación al día y review da un GO o NO GO con pruebas. Se pasan el trabajo con archivos markdown en la carpeta .prz/.',
+      en: 'A personal collection of agent skills in the open Agent Skills format, so they work in Cursor, Claude Code, Codex and others. The prz skills form a workflow: initrepo sets up the base of the repo, and for each feature grillme questions the idea, plan turns it into a plan, doc keeps the documentation up to date and review gives a GO or NO GO with evidence. They hand work to each other through markdown files in the .prz/ folder.',
+    },
+    facts: [
+      { label: { es: 'Formato', en: 'Format' }, value: 'Agent Skills' },
+      { label: { es: 'Skills', en: 'Skills' }, value: '5' },
+      { label: { es: 'Agentes', en: 'Agents' }, value: 'Cursor · Claude Code · Codex' },
+      { label: { es: 'Licencia', en: 'License' }, value: 'MIT' },
+    ],
+  },
 ];
