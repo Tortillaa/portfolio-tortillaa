@@ -2,6 +2,7 @@
 import type { Project } from '../lib/projects';
 import { defaultCover } from '../data/projects';
 import { href, ui, type Lang } from '../lib/i18n';
+import { imageSrc } from '../lib/images';
 
 interface Props {
   project: Project;
@@ -10,7 +11,7 @@ interface Props {
 
 const { project, lang } = Astro.props;
 const t = ui[lang].project;
-const images = project.images ?? [];
+const images = await Promise.all((project.images ?? []).map(async (img) => ({ ...img, src: await imageSrc(img.src) })));
 ---
 
 {
@@ -25,7 +26,7 @@ const images = project.images ?? [];
           <figure class="gallery-slide">
             <img
               class="cover-img"
-              src={href(img.src)}
+              src={img.src}
               alt={img.alt[lang]}
               width="1200"
               height="900"

@@ -2,6 +2,8 @@ import { projectMeta, type ProjectMeta } from '../data/projects';
 
 const USER = 'Tortillaa';
 const TOPIC = 'portfolio';
+/** Portada que cada repo guarda junto a su cabecera (4:3, 1200 × 900). */
+const PREVIEW = '.github/assets/preview.png';
 
 interface Repo {
   name: string;
@@ -46,6 +48,26 @@ function fetchRepos(): Promise<Repo[]> {
   return reposPromise;
 }
 
+// Si el repo tiene portada, es la URL del archivo; si no, o sin red, undefined.
+// La imagen se descarga al compilar (`getImage` en `src/lib/images.ts`), no se enlaza a GitHub.
+async function fetchPreview(repo: string): Promise<string | undefined> {
+  const url = `https://raw.githubusercontent.com/${USER}/${repo}/HEAD/${PREVIEW}`;
+  try {
+    const res = await fetch(url, { method: 'HEAD' });
+    return res.ok ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Las capturas locales mandan; si no hay, la portada del repo; si tampoco, `defaultCover`. */
+async function withPreview(project: Project): Promise<Project> {
+  if (project.images?.length) return project;
+  const src = await fetchPreview(project.repo);
+  if (!src) return project;
+  return { ...project, images: [{ src, alt: { es: `Portada de ${project.repo}`, en: `${project.repo} cover` } }] };
+}
+
 let projectsPromise: Promise<Project[]> | undefined;
 
 export function getProjects(): Promise<Project[]> {
@@ -73,7 +95,7 @@ export function getProjects(): Promise<Project[]> {
         pushedAt: r.pushed_at,
       }));
 
-    return [...local, ...discovered];
+    return Promise.all([...local, ...discovered].map(withPreview));
   })();
   return projectsPromise;
 }
