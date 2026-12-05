@@ -10,6 +10,10 @@ export default defineConfig({
     '/proyectos/portfolio-tortillaa/': '/proyectos/tortillaa-github-io/',
     '/en/projects/portfolio-tortillaa/': '/en/projects/tortillaa-github-io/',
   },
+  // Las portadas de los proyectos viven en sus repos (`.github/assets/preview.png`) y se descargan al compilar.
+  image: {
+    domains: ['raw.githubusercontent.com'],
+  },
   build: {
     // El CSS va dentro de cada HTML. GitHub Pages cachea el HTML 10 minutos y cada despliegue
     // borra los assets anteriores: con el CSS en un archivo aparte, un HTML cacheado pedía un

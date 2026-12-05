@@ -20,7 +20,7 @@ export interface ProjectMeta {
   /**
    * Capturas del proyecto (4:3), en `public/images/projects/<slug>/`.
    * La primera es la portada de la rejilla; en la ficha se ven todas en diapositivas.
-   * Sin capturas se usa `defaultCover`.
+   * Sin capturas se usa la portada del repo (`.github/assets/preview.png`) y, si no tiene, `defaultCover`.
    */
   images?: ProjectImage[];
   stack: string;
